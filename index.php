@@ -7,4 +7,6 @@ $routes = [
     'base'=> __DIR__ .'/views/pages/home.php'
 ];
 
+$page = $_GET['page'] ?? 'base';
+
 include 'views/layouts/footer.php';
