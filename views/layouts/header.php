@@ -15,9 +15,15 @@ include 'config/config.php';
 
 <header class="d-flex justify-content-around align-items-center">
     <nav class="d-flex flex-row">
-        <div class="p-4"><a class="d-block">Accueil</a></div>
-        <div class="p-4"><a class="d-block">Recherche</a></div>
-        <div class="p-4"><a class="d-block">Déclarer Incident</a></div>
+        <div class="p-4">
+            <a href="index.php?page=base" class="d-block">Accueil</a>
+        </div>
+        <div class="p-4">
+            <a href="#" class="d-block">Recherche</a>
+        </div>
+        <div class="p-4">
+            <a href="index.php?page=incident" class="d-block">Déclarer Incident</a>
+        </div>
     </nav>
 
     <div>
