@@ -26,33 +26,44 @@
             <a class="d-block">CCV</a>
         </div>
     </nav>
-    <div class="p-3 d-flex flex-column align-items-start">
-        <h6>Abonnez-vous à notre newsletter</h6>
-        <p>les dernières news, articles et ressources envoyés chaque semaine dans votre boite de réception</p>
 
-            <form id="newsletterForm" method="POST" style="display: inline-flex; gap: 10px;">
-        <input type="email" name="email" required placeholder="Votre email">
-        <button type="submit">S'abonner</button>
-    </form>
+    <div class="container">
+        <div class="row align-items-start justify-content-between">
+
+            <!-- Texte newsletter -->
+            <div class="col-12 col-md-6 mb-3">
+                <h6>Abonnez-vous à notre newsletter</h6>
+                <p>Les dernières news, articles et ressources envoyés chaque semaine dans votre boîte de réception.</p>
+            </div>
+
+            <!-- Formulaire newsletter -->
+            <div class="col-12 col-md-6 mb-3">
+                <form id="newsletterForm" method="POST" class="d-flex flex-column flex-sm-row gap-2">
+                    <input type="email" name="email" required placeholder="Votre email" class="form-control">
+                    <button type="submit" class="btn btn-primary">S'abonner</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div id="copyrite" class="text-start mt-3">
+            <p>© 2026 Heroes SOS</p>
+        </div>
+    </div>
 </footer>
+
 <script>
-document.getElementById('newsletterForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    fetch('/Projets/web-4-heros/newsletter_subscribe.php', {
-        method: 'POST',
-        body: new FormData(this)
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        fetch('/Projets/web-4-heros/newsletter_subscribe.php', {
+            method: 'POST',
+            body: new FormData(this)
+        });
+        this.reset();
     });
-    this.reset();
-});
-
-    </div>
-
-    <div id="copyrite" class="p-2 d-flex flex-column align-items-start">
-        <p>copyrite</p>
-    </div>
-</footer>
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
->>>>>>> views/layouts/footer.php
 </body>
 </html>
