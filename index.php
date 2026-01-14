@@ -33,11 +33,20 @@ require_once __DIR__ . '/views/layouts/header.php';
 
 // ✅ Définition des routes pour les pages
 $routes = [
-    'base' => __DIR__ . '/views/pages/home.php'
+    'base'     => __DIR__ . '/views/pages/home.php',
+    'incident' => __DIR__ . '/views/pages/incident.php',
+    'confirmation-inscription' => __DIR__ .'/views/pages/account_created.php',
+    'alerte-heros' => __DIR__ .'/views/pages/application_for_superhero_status.php',
+    'mdpr' => __DIR__ . '/views/pages/password_reset.php',
+    'ssce' => __DIR__ .'/views/pages/application_for_superhero_status.php'
 ];
 
-// Inclure la page de base
-require_once $routes['base'];
+$page = $_GET['page'] ?? 'base';
 
-// ✅ Chargement du footer
-require_once __DIR__ . '/views/layouts/footer.php';
+if (isset($routes[$page])) {
+    include $routes[$page];
+} else {
+    echo "Page introuvable";
+}
+
+include 'views/layouts/footer.php';
