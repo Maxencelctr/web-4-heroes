@@ -14,11 +14,10 @@ class UserController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = new User();
             try {
-                // On récupère les données du formulaire
                 $user->setFirstname($_POST['firstname']);
                 $user->setLastname($_POST['lastname']);
                 $user->setEmail($_POST['email']);
-                $user->setPwd($_POST['password']); // Haché dans le setter !
+                $user->setPwd($_POST['password']);
                 $user->setGender($_POST['gender']);
                 $user->setBirthdate($_POST['birthdate']);
                 $user->setPhone($_POST['phone']);

@@ -1,5 +1,4 @@
 <?php
-// App/Repository/NewsletterRepository.php
 class NewsletterRepository
 {
     private mysqli $conn;
@@ -48,4 +47,4 @@ class NewsletterRepository
         
         return $exists;
     }
-} // ← Cette accolade manquait !
+}

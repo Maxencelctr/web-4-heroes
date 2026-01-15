@@ -6,7 +6,7 @@
     <p class="p-3">
         Félicitations !
 
-        Votre demande concernant votre attribution de droits de super-héros sur notre plateforme a été approuvé avec succés !  Nous vous remercions par avance pour assurer une sécurité aux citoyens de votre secteur.
+        Votre demande concernant votre attribution de droits de super-héros sur notre plateforme a été approuvé avec succés !Nous vous remercions par avance pour assurer une sécurité aux citoyens de votre secteur.
 
 
         Cliquez sur le lien pour voir vos nouveaux avantages sur depuis votre espace personnel.

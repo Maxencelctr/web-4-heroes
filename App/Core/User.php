@@ -1,9 +1,6 @@
 <?php
 
 class User {
-    // ==========================================
-    // 1. PROPRIÉTÉS (Synchronisées avec la BDD)
-    // ==========================================
     private ?int $id = null;
     private string $email;
     private string $pwd;
@@ -20,11 +17,6 @@ class User {
     private ?string $pictureuser = null;
     private int $role = 0;
     private ?int $newsletter_subscribers_id = null;
-
-    // ==========================================
-    // 2. SETTERS (Validation et Sécurité)
-    // ==========================================
-
     public function setEmail(string $email): void {
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->email = $email;
@@ -34,7 +26,6 @@ class User {
     }
 
     public function setPwd(string $password): void {
-        // On hache le mot de passe pour la sécurité avant de le stocker dans $pwd
         $this->pwd = password_hash($password, PASSWORD_DEFAULT);
     }
 
@@ -47,7 +38,6 @@ class User {
     }
 
     public function setGender(string $gender): void {
-        // Doit correspondre à l'ENUM de ta BDD
         $allowed = ['Male', 'Femelle', 'other'];
         if (in_array($gender, $allowed)) {
             $this->gender = $gender;
@@ -66,7 +56,6 @@ class User {
     }
 
     public function setPhone(string $phone): void {
-        // On nettoie mais on garde en string car un numéro peut commencer par 0
         $this->phone = trim($phone);
     }
 
@@ -93,11 +82,6 @@ class User {
     public function setRole(int $role): void {
         $this->role = $role;
     }
-
-    // ==========================================
-    // 3. GETTERS (Extraction pour le Repository)
-    // ==========================================
-
     public function getId(): ?int { return $this->id; }
     public function getEmail(): string { return $this->email; }
     public function getPwd(): string { return $this->pwd; }

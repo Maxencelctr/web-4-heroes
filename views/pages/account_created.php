@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 ?>
 
 <section class="text-center p-4">

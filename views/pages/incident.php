@@ -6,8 +6,6 @@
     <form>
 
         <div class="d-flex flex-column p-3">
-
-            <!-- Type et description d'incident -->
             <div class="p-2">
                 <h2>Type d'incident</h2>
                 <input type="text" name="type_incident" class="form-control">
@@ -21,8 +19,6 @@
                 <h2>Date</h2>
                 <input type="date" name="date" class="form-control">
             </div>
-
-            <!-- Adresse -->
             <div class="p-2">
                 <h2>Adresse</h2>
 
