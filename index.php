@@ -23,10 +23,12 @@ $router->get('/myaccount', [MyAccountController::class, 'index']);
 //Inscritpion
 $router->get('/inscription', [UserController::class, 'register']);
 $router->post('/inscription', [UserController::class, 'register']);
-//
-//// Mot de passe oublié
-//$router->get('/forgot-password', [UserController::class, 'forgotPassword']);
-//$router->post('/forgot-password', [UserController::class, 'forgotPassword']);
+//Connexion
+$router->get('/login', [UserController::class, 'login']);
+$router->post('/login', [UserController::class, 'login']);
+//Mot de passe oublié
+$router->get('/password_reset', [UserController::class, 'forgotPassword']);
+$router->post('/password_reset', [UserController::class, 'forgotPassword']);
 //
 //// Réinitialisation
 //$router->get('/reset-password', [UserController::class, 'resetPassword']);

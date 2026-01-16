@@ -55,17 +55,24 @@ class UserRepository
     /**
      * Trouver un user par email (login)
      */
-    public function findByEmail(string $email): ?array
-    {
-        $stmt = $this->conn->prepare(
-            "SELECT * FROM users WHERE email = ?"
-        );
+    public function findByEmail(string $email): ?User {
+        $query = $this->pdo->prepare("SELECT * FROM users WHERE email = :email");
+        $query->execute(['email' => $email]);
+        $data = $query->fetch(PDO::FETCH_ASSOC);
 
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
+        if (!$data) return null;
 
-        $user = $stmt->get_result()->fetch_assoc();
-        return $user ?: null;
+        $user = new User();
+        $user->setId($data['id']);
+        $user->setEmail($data['email']);
+        $user->setLastname($data['lastname']);
+        $user->setFirstname($data['firstname']);
+        // TRÈS IMPORTANT : On récupère le mot de passe haché de la BDD
+        // Note : Il faut un setter setPwdFromDb ou modifier setPwd pour ne pas re-hacher
+        $user->setExistingPwd($data['pwd']);
+        $user->setRole($data['role']);
+
+        return $user;
     }
 
     /**
