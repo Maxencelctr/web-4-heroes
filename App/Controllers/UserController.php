@@ -85,6 +85,34 @@ class UserController {
             'title' => 'Inscription'
         ]);
     }
+    public function login(): string {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (Form::validate($_POST, ['email', 'password'])) {
+                $user = $this->getRepo()->findByEmail($_POST['email']);
+
+                // password_verify compare le texte clair avec le hash de la BDD
+                if ($user && password_verify($_POST['password'], $user->getPwd())) {
+                    // Initialisation de la session
+                    $_SESSION['user'] = [
+                        'id' => $user->getId(),
+                        'firstname' => $user->getFirstname(),
+                        'role' => $user->getRole()
+                    ];
+
+                    // Redirection vers l'accueil
+                    header('Location: /web-4-heros/');
+                    exit;
+                } else {
+                    $error = "Identifiants invalides.";
+                }
+            }
+        }
+
+        return View::render('pages/login', [
+            'title' => 'Connexion',
+            'error' => $error ?? null
+        ]);
+    }
 
     /**
      * Étape 1 : Demande de mot de passe oublié
