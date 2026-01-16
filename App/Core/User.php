@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Core;
+use Exception;
+use DateTime;
+
 class User {
     // ==========================================
     // 1. PROPRIÉTÉS (Synchronisées avec la BDD)
@@ -18,8 +22,8 @@ class User {
     private int $numrue;
     private int $codepostal;
     private ?string $pictureuser = null;
-    private int $role = 0;
-    private ?int $newsletter_subscribers_id = null;
+    private int $role_idrole = 2;
+    private ?int $newsletter_subscribers_id = 1;
     private ?string $reset_token = null;
     private ?string $reset_expires_at = null;
 
@@ -91,13 +95,15 @@ class User {
     public function setCodepostal(int $codepostal): void {
         $this->codepostal = $codepostal;
     }
+    public function setRoleIdrole(int $role): void { $this->role_idrole = $role; }
 
-    public function setRole(int $role): void {
-        $this->role = $role;
-    }
     public function setResetToken(?string $token): void { $this->reset_token = $token; }
     public function setResetExpiresAt(?string $date): void { $this->reset_expires_at = $date; }
-
+    public function setPictureuser(?string $path): void { $this->pictureuser = $path; }
+    public function setNewsletterSubscribersId(?int $id): void { $this->newsletter_subscribers_id = $id; }
+    public function setHashFromDb(string $hash): void {
+        $this->pwd = $hash;
+    }
     // ==========================================
     // 3. GETTERS (Extraction pour le Repository)
     // ==========================================
@@ -115,7 +121,9 @@ class User {
     public function getPays(): string { return $this->pays; }
     public function getNumrue(): int { return $this->numrue; }
     public function getCodepostal(): int { return $this->codepostal; }
-    public function getRole(): int { return $this->role; }
+    public function getRoleIdrole(): int { return $this->role_idrole; }
     public function getResetToken(): ?string { return $this->reset_token; }
     public function getResetExpiresAt(): ?string { return $this->reset_expires_at; }
+    public function getPictureuser(): ?string { return $this->pictureuser; }
+    public function getNewsletterSubscribersId(): ?int { return $this->newsletter_subscribers_id; }
 }
