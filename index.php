@@ -10,6 +10,7 @@ use App\Controllers\IncidentController;
 use App\Controllers\UserController;
 use App\Controllers\CitoyensController;
 use App\Controllers\MyAccountController;
+use App\Controllers\AdminDashboardControllers;
 
 
 $router = new Router();
@@ -19,18 +20,11 @@ $router->get('/', [HomeController::class, 'index']);
 $router->get('/incident', [IncidentController::class, 'show']);
 $router->get('/citoyens', [CitoyensController::class, 'index']);
 $router->get('/myaccount', [MyAccountController::class, 'index']);
+$router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 
 //Inscritpion
 $router->get('/inscription', [UserController::class, 'register']);
 $router->post('/inscription', [UserController::class, 'register']);
-//
-//// Mot de passe oublié
-//$router->get('/forgot-password', [UserController::class, 'forgotPassword']);
-//$router->post('/forgot-password', [UserController::class, 'forgotPassword']);
-//
-//// Réinitialisation
-//$router->get('/reset-password', [UserController::class, 'resetPassword']);
-//$router->post('/reset-password', [UserController::class, 'resetPassword']);
 
 // Dispatch final
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
