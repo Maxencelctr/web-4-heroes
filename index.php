@@ -25,6 +25,16 @@ $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 //Inscritpion
 $router->get('/inscription', [UserController::class, 'register']);
 $router->post('/inscription', [UserController::class, 'register']);
+//Connexion
+$router->get('/login', [UserController::class, 'login']);
+$router->post('/login', [UserController::class, 'login']);
+//Mot de passe oublié
+$router->get('/password_reset', [UserController::class, 'forgotPassword']);
+$router->post('/password_reset', [UserController::class, 'forgotPassword']);
+//
+//// Réinitialisation
+//$router->get('/reset-password', [UserController::class, 'resetPassword']);
+//$router->post('/reset-password', [UserController::class, 'resetPassword']);
 
 // Dispatch final
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
