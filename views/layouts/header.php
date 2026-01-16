@@ -19,7 +19,7 @@ include 'config/config.php';
             <a href="/" class="d-block">Accueil</a>
         </div>
         <div class="p-4">
-            <a href="" class="d-block">Recherche</a>
+            <a href="/web-4-heros/Daschboard" class="d-block">Recherche</a>
         </div>
         <div class="p-4">
             <a href="/web-4-heros/incident" class="d-block">Déclarer Incident</a>

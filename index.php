@@ -10,6 +10,7 @@ use App\Controllers\IncidentController;
 use App\Controllers\UserController;
 use App\Controllers\CitoyensController;
 use App\Controllers\MyAccountController;
+use App\Controllers\AdminDashboardControllers;
 
 
 $router = new Router();
@@ -19,6 +20,7 @@ $router->get('/', [HomeController::class, 'index']);
 $router->get('/incident', [IncidentController::class, 'show']);
 $router->get('/citoyens', [CitoyensController::class, 'index']);
 $router->get('/myaccount', [MyAccountController::class, 'index']);
+$router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 
 //Inscritpion
 $router->get('/inscription', [UserController::class, 'register']);
