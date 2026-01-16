@@ -1,26 +1,29 @@
 <?php
 namespace App\Controllers;
 
-// Chargement des classes sans espace de noms via require_once
-require_once dirname(__DIR__) . '/Core/User.php';
-require_once dirname(__DIR__) . '/Core/Form.php';
-require_once dirname(__DIR__) . '/Repository/UserRepository.php';
-
-use App\Core\Form;
+use App\Repository\UserRepository; // On importe le repository
+use App\Core\User;                 // On importe le modèle
+use App\Core\Form;                 // On importe la classe Form
 use App\Core\View;
 
-class UserController {
-    /** @var \UserRepository|null */
+class UserController
+{
     private $repo = null;
 
-    public function __construct() {
-        // Pas d'injection via le Router, on initialisera le repository à la volée si nécessaire
+    private function getRepo(): UserRepository
+    {
+        if ($this->repo === null) {
+            // ... logique de connexion ...
+            $this->repo = new UserRepository($pdo); // Plus besoin de "\" devant !
+        }
+        return $this->repo;
     }
 
     /**
      * Gestion de l'inscription
      */
-    public function register(): string {
+    public function register(): string
+    {
         // Affichage du formulaire en GET
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             return View::render('pages/inscription', [
@@ -34,7 +37,7 @@ class UserController {
             $fields = ['email', 'password', 'firstname', 'lastname', 'gender', 'birthdate', 'ville', 'rue', 'numrue', 'pays', 'codepostal'];
 
             if (Form::validate($_POST, $fields)) {
-                $user = new \User();
+                $user = new User();
                 try {
                     $user->setFirstname($_POST['firstname']);
                     $user->setLastname($_POST['lastname']);
@@ -57,7 +60,7 @@ class UserController {
                             \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
                             \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
                         ]);
-                        $this->repo = new \UserRepository($pdo);
+                        $this->repo = new UserRepository($pdo);
                     }
 
                     if ($this->repo->save($user)) {
@@ -85,28 +88,27 @@ class UserController {
             'title' => 'Inscription'
         ]);
     }
-    public function login(): string {
+
+    public function login()
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (Form::validate($_POST, ['email', 'password'])) {
-                $user = $this->getRepo()->findByEmail($_POST['email']);
+            // On demande au Repository de trouver l'utilisateur
+            $user = $this->getRepo()->findByEmail($_POST['email']);
 
-                // password_verify compare le texte clair avec le hash de la BDD
-                if ($user && password_verify($_POST['password'], $user->getPwd())) {
-                    // Initialisation de la session
-                    $_SESSION['user'] = [
-                        'id' => $user->getId(),
-                        'firstname' => $user->getFirstname(),
-                        'role' => $user->getRole()
-                    ];
-
-                    // Redirection vers l'accueil
-                    header('Location: /web-4-heros/');
-                    exit;
-                } else {
-                    $error = "Identifiants invalides.";
-                }
+            // On vérifie si l'utilisateur existe ET si le mot de passe est bon
+            if ($user && password_verify($_POST['password'], $user->getPwd())) {
+                // Connexion réussie : on ouvre la session
+                $_SESSION['user'] = [
+                    'id' => $user->getId(),
+                    'firstname' => $user->getFirstname()
+                ];
+                header('Location: /web-4-heros/');
+                exit;
+            } else {
+                echo "Email ou mot de passe incorrect.";
             }
         }
+
 
         return View::render('pages/login', [
             'title' => 'Connexion',
@@ -117,7 +119,8 @@ class UserController {
     /**
      * Étape 1 : Demande de mot de passe oublié
      */
-    public function forgotPassword() {
+    public function forgotPassword()
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (Form::validate($_POST, ['email'])) {
                 $email = $_POST['email'];
@@ -144,7 +147,8 @@ class UserController {
     /**
      * Étape 2 : Formulaire de changement effectif du mot de passe
      */
-    public function resetPassword() {
+    public function resetPassword()
+    {
         $token = $_GET['token'] ?? null;
         if (!$token) die("Jeton de sécurité manquant.");
 
