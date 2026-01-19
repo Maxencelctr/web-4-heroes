@@ -14,6 +14,21 @@ class VillainProfileRepository
     }
 
     /**
+     * Récupère tous les vilains (pour remplir un select)
+     */
+    public function findAll(): array
+    {
+        $sql = "SELECT id, alias FROM villain_profile ORDER BY alias";
+        $result = $this->conn->query($sql);
+
+        if (!$result) {
+            return [];
+        }
+
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
+    /**
      * Sauvegarde un profil de vilain
      */
     public function save(array $data): bool
@@ -25,7 +40,6 @@ class VillainProfileRepository
         ";
 
         $stmt = $this->conn->prepare($sql);
-
         if (!$stmt) {
             return false;
         }
