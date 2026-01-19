@@ -12,6 +12,8 @@ use App\Controllers\InscriptionController;
 use App\Controllers\CitoyensController;
 use App\Controllers\MyAccountController;
 use App\Controllers\AdminDashboardControllers;
+use App\Controllers\InscriptionController;
+use App\Controllers\EncyclopedieController;
 
 $router = new Router();
 
@@ -22,6 +24,7 @@ $router->get('/', [HomeController::class, 'index']);
 $router->get('/citoyens', [CitoyensController::class, 'index']);
 $router->get('/myaccount', [MyAccountController::class, 'index']);
 $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
+$router->get('/encyclopedie', [EncyclopedieController::class, 'index']);
 
 // Incident GET + POST
 $router->get('/incident', [IncidentController::class, 'show']);
