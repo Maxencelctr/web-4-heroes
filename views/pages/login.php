@@ -1,19 +1,14 @@
-<?php
-use App\Core\Form;
-$form = new Form();
+<h1 class="text-center mb-4"><?= $title ?? 'Connexion' ?></h1>
 
-$form->debutForm('post', '/web-4-heros/login')
-    ->ajoutLabelFor('email', 'Email')
-    ->ajoutInput('email', 'email', ['required' => true, 'class' => 'form-control'])
-    ->ajoutLabelFor('password', 'Mot de passe')
-    ->ajoutInput('password', 'password', ['required' => true, 'class' => 'form-control'])
-    ->ajoutBouton('Se connecter', ['class' => 'btn btn-primary', 'type' => 'submit'])
-    ->finForm();
-?>
+<?php if (!empty($error)): ?>
+    <div class="alert alert-danger text-center">
+        <?= htmlspecialchars($error) ?>
+    </div>
+<?php endif; ?>
 
-<div class="container">
-    <h1>Connexion</h1>
-    <?php if(isset($error)) echo "<p style='color:red'>$error</p>"; ?>
-    <?= $form->create() ?>
-    <p><a href="/web-4-heros/password_reset">Mot de passe oublié ?</a></p>
+<div class="container" style="max-width: 520px;">
+    <?= $form ?? '' ?>
+    <div class="text-center mt-3">
+        <a href="/web-4-heros/inscription">Créer un compte</a>
+    </div>
 </div>
