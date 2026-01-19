@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once __DIR__ . '/App/Core/Autoload.php';
+require_once __DIR__ . '/vendor/Autoload.php';
 require_once __DIR__ . '/config/config.php';
 
 use App\Core\Router;
