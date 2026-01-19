@@ -30,7 +30,7 @@ include 'config/config.php';
     </div>
 
     <nav class="d-flex flex-row">
-        <div class="p-4"><a class="d-block">Comment sa marche ?</a></div>
+        <div class="p-4"><a  href="/web-4-heros/encyclopedie" class="d-block">Comment sa marche ?</a></div>
         <div class="p-4"><a href="/web-4-heros/myaccount" class="d-block">Mon espace</a></div>
     </nav>
 </header>
