@@ -13,11 +13,58 @@ class HeroProfileRepository
         $this->conn = Database::getConnection();
     }
 
-    public function save(array $data): bool
+    /**
+     * Récupère tous les super héros actifs
+     *
+     * @return array
+     */
+    public function getAllHeroes(): array
     {
         $sql = "
+            SELECT 
+                id,
+                alias,
+                description,
+                pictureheros,
+                is_active,
+                specialty,
+                sector,
+                users_id
+            FROM hero_profile
+            WHERE is_active = 1
+            ORDER BY alias ASC
+        ";
+
+        $result = $this->conn->query($sql);
+        $heroes = [];
+
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                // Si photo_path est vide, mettre la photo par défaut
+                if (empty($row['photo_path'])) {
+                    $row['photo_path'] = 'defaults.jpg';
+                }
+                $heroes[] = $row;
+            }
+        }
+
+        return $heroes;
+    }
+
+    /**
+     * Enregistre un nouveau super héros
+     *
+     * @param array $data
+     * @return bool
+     */
+    public function save(array $data): bool
+    {
+
+        $photoPath = !empty($data['photo_path']) ? $data['photo_path'] : 'defaults.jpg';
+
+        $sql = "
             INSERT INTO hero_profile
-            (alias, description, pictureheros, is_active, user_id, specialty, sector)
+            (alias, description, photo_path, is_active, users_id, specialty, sector)
             VALUES (?, ?, ?, ?, ?, ?, ?)
         ";
 
@@ -28,13 +75,13 @@ class HeroProfileRepository
 
         $stmt->bind_param(
             "sssiiss",
-            $data['alias'],          // string
-            $data['description'],    // string
-            $data['pictureheros'],   // string (URL / path)
-            $data['is_active'],      // int (0 ou 1)
-            $data['user_id'],        // int
-            $data['specialty'],      // string
-            $data['sector']          // string
+            $data['alias'],        
+            $data['description'],  
+            $photoPath,            
+            $data['is_active'],   
+            $data['users_id'],     
+            $data['specialty'],    
+            $data['sector']      
         );
 
         return $stmt->execute();
