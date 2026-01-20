@@ -1,88 +1,142 @@
-<?php // à instensier pour le user
+<?php
 namespace App\Controllers;
 
 use App\Core\Form;
 use App\Core\View;
 use App\Repository\TypeRepository;
 use App\Repository\IncidentRepository;
+use App\Repository\VillainProfileRepository;
 
 class IncidentController
 {
+    /* =======================
+       PAGE FORMULAIRE
+    ======================= */
     public function show(): string
+    {
+        $this->requireLogin();
+
+        [$typeOptions, $villainOptions] = $this->loadOptions();
+
+        return View::render('pages/incident', [
+            'title' => 'Déclaration d’un incident',
+            'form'  => $this->buildForm($typeOptions, $villainOptions)->create(),
+        ]);
+    }
+
+    /* =======================
+       SOUMISSION FORMULAIRE
+    ======================= */
+    public function submit(): string
+    {
+        $this->requireLogin();
+        $userId = (int)$_SESSION['user']['id'];
+
+        [$typeOptions, $villainOptions] = $this->loadOptions();
+
+        $required = ['type_idtype','description','date','pays','city','rue','numrue'];
+        if (!Form::validate($_POST, $required)) {
+            return View::render('pages/incident', [
+                'title' => 'Déclaration d’un incident',
+                'form'  => $this->buildForm($typeOptions, $villainOptions)->create(),
+                'error' => 'Veuillez remplir tous les champs obligatoires.'
+            ]);
+        }
+
+        // Date HTML → MySQL DATETIME
+        $dateSql = str_replace('T', ' ', $_POST['date']);
+        if (strlen($dateSql) === 16) $dateSql .= ':00';
+
+        // Vilain optionnel → ID = 1 si non choisi
+        $villainId = $_POST['villain_profile_id'] ?? null;
+        $villainId = ($villainId === '' || $villainId === null) ? 1 : (int)$villainId;
+
+        $data = [
+            'description' => $_POST['description'],
+            'date' => $dateSql,
+            'priority' => 'Mid',
+            'status' => 'open',
+            'pays' => $_POST['pays'],
+            'city' => $_POST['city'],
+            'rue' => $_POST['rue'],
+            'numrue' => (int)$_POST['numrue'],
+            'type_idtype' => (int)$_POST['type_idtype'],
+            'users_id' => $userId,
+            'villain_profile_id' => $villainId
+        ];
+
+        $repo = new IncidentRepository();
+        if ($repo->save($data)) {
+            header('Location: /web-4-heros/incident?success=1');
+            exit;
+        }
+
+        return View::render('pages/incident', [
+            'title' => 'Déclaration d’un incident',
+            'form'  => $this->buildForm($typeOptions, $villainOptions)->create(),
+            'error' => "Erreur lors de l'enregistrement."
+        ]);
+    }
+
+    /* =======================
+       SÉCURITÉ LOGIN
+    ======================= */
+    private function requireLogin(): void
+    {
+        if (empty($_SESSION['user']) || empty($_SESSION['user']['id'])) {
+            header('Location: /web-4-heros/login');
+            exit;
+        }
+    }
+
+    /* =======================
+       OPTIONS FORMULAIRE
+    ======================= */
+    private function loadOptions(): array
     {
         $typeRepo = new TypeRepository();
         $types = $typeRepo->findAll();
 
         $typeOptions = [];
-        foreach ($types as $t) {
-            $typeOptions[$t['idtype']] = $t['typecol'];
-        }
+        foreach ($types as $t) $typeOptions[$t['idtype']] = $t['typecol'];
 
-        // Traitement POST
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // validation minimale
-            $required = ['type_idtype','description','date','pays','city','rue','numrue'];
-            if (!Form::validate($_POST, $required)) {
-                return View::render('pages/incident', [
-                    'title' => 'Déclaration d’un incident',
-                    'form'  => $this->buildForm($typeOptions)->create(),
-                    'error' => 'Veuillez remplir tous les champs.'
-                ]);
-            }
+        $villainRepo = new VillainProfileRepository();
+        $villains = $villainRepo->findAll();
 
-            // Exemple: valeurs par défaut (à adapter)
-            $data = [
-                'description' => $_POST['description'],
-                'date' => $_POST['date'],
-                'priority' => 'normal',     // ou $_POST['priority'] si tu ajoutes un champ
-                'status' => 'open',         // ou 'pending'
-                'pays' => $_POST['pays'],
-                'city' => $_POST['city'],
-                'rue' => $_POST['rue'],
-                'numrue' => (int)$_POST['numrue'],
-                'type_idtype' => (int)$_POST['type_idtype'],
-                'users_id' => (int)($_SESSION['user_id'] ?? 1), // idéalement depuis session
-                'villain_profile_id' => 0,  // adapte si tu as un champ / logique
-            ];
+        $villainOptions = ['' => '-- Aucun vilain --'];
+        foreach ($villains as $v) $villainOptions[$v['id']] = $v['alias'];
 
-            $incidentRepo = new IncidentRepository();
-            $ok = $incidentRepo->save($data);
-
-            if ($ok) {
-                // redirection (recommandé) pour éviter double submit
-                header('Location: /web-4-heros/incident?success=1');
-                exit;
-            }
-
-            return View::render('pages/incident', [
-                'title' => 'Déclaration d’un incident',
-                'form'  => $this->buildForm($typeOptions)->create(),
-                'error' => "Erreur lors de l'enregistrement."
-            ]);
-        }
-
-        // GET : affichage
-        $form = $this->buildForm($typeOptions);
-
-        return View::render('pages/incident', [
-            'title' => 'Déclaration d’un incident',
-            'form'  => $form->create(),
-        ]);
+        return [$typeOptions, $villainOptions];
     }
 
-    private function buildForm(array $typeOptions): Form
+    /* =======================
+       FORMULAIRE AVEC BOOTSTRAP
+    ======================= */
+    private function buildForm(array $typeOptions, array $villainOptions): Form
     {
         $form = new Form();
+        $ri = $_POST;
 
         $form->debutForm('POST', '/web-4-heros/incident')
 
-            // Type (select)
+            // Type d'incident
             ->open('mb-3')
             ->ajoutLabelFor('type_idtype', "Type d'incident", ['class' => 'form-label'])
             ->ajoutSelect('type_idtype', $typeOptions, [
                 'id' => 'type_idtype',
                 'class' => 'form-select',
                 'required' => true,
+                'value' => $ri['type_idtype'] ?? null,
+            ])
+            ->close()
+
+            // Vilain (optionnel)
+            ->open('mb-3')
+            ->ajoutLabelFor('villain_profile_id', "Vilain (optionnel)", ['class' => 'form-label'])
+            ->ajoutSelect('villain_profile_id', $villainOptions, [
+                'id' => 'villain_profile_id',
+                'class' => 'form-select',
+                'value' => $ri['villain_profile_id'] ?? '',
             ])
             ->close()
 
@@ -93,6 +147,7 @@ class IncidentController
                 'id' => 'description',
                 'class' => 'form-control',
                 'required' => true,
+                'value' => $ri['description'] ?? '',
             ])
             ->close()
 
@@ -103,10 +158,11 @@ class IncidentController
                 'id' => 'date',
                 'class' => 'form-control',
                 'required' => true,
+                'value' => $ri['date'] ?? '',
             ])
             ->close()
 
-            // Adresse (grille)
+            // Adresse avec row/col
             ->row('g-3')
             ->col('col-md-4')
             ->ajoutLabelFor('pays', 'Pays', ['class' => 'form-label'])
@@ -114,6 +170,7 @@ class IncidentController
                 'id' => 'pays',
                 'class' => 'form-control',
                 'required' => true,
+                'value' => $ri['pays'] ?? ''
             ])
             ->close()
             ->col('col-md-4')
@@ -122,6 +179,7 @@ class IncidentController
                 'id' => 'city',
                 'class' => 'form-control',
                 'required' => true,
+                'value' => $ri['city'] ?? ''
             ])
             ->close()
             ->col('col-md-4')
@@ -130,19 +188,23 @@ class IncidentController
                 'id' => 'numrue',
                 'class' => 'form-control',
                 'required' => true,
+                'value' => $ri['numrue'] ?? ''
             ])
             ->close()
-            ->close()
+            ->close() // ferme row
 
-            ->open('mt-3')
+            // Rue
+            ->open('mb-3')
             ->ajoutLabelFor('rue', 'Rue', ['class' => 'form-label'])
             ->ajoutInput('text', 'rue', [
                 'id' => 'rue',
                 'class' => 'form-control',
                 'required' => true,
+                'value' => $ri['rue'] ?? ''
             ])
             ->close()
 
+            // Bouton centré
             ->open('text-center mt-4')
             ->ajoutBouton('Envoyer', ['class' => 'btn btn-primary px-4'])
             ->close()

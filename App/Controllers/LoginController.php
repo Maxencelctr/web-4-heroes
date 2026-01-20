@@ -9,11 +9,9 @@ class LoginController
 {
     public function show(): string
     {
-        $form = $this->buildForm();
-
         return View::render('pages/login', [
             'title' => 'Connexion',
-            'form'  => $form->create()
+            'form' => $this->buildForm()->create()
         ]);
     }
 
@@ -35,8 +33,7 @@ class LoginController
         $repo = new UserRepository();
         $user = $repo->findByEmail($email);
 
-        // utilisateur introuvable
-        if (!$user) {
+        if (!$user || !password_verify($pwd, $user['pwd'])) {
             return View::render('pages/login', [
                 'title' => 'Connexion',
                 'form'  => $this->buildForm()->create(),
@@ -75,29 +72,17 @@ class LoginController
         $form = new Form();
 
         $form->debutForm('POST', '/web-4-heros/login')
-
             ->open('mb-3')
             ->ajoutLabelFor('email', 'Email', ['class' => 'form-label'])
-            ->ajoutInput('email', 'email', [
-                'id' => 'email',
-                'class' => 'form-control',
-                'required' => true
-            ])
+            ->ajoutInput('email', 'email', ['class' => 'form-control', 'required' => true])
             ->close()
-
             ->open('mb-3')
             ->ajoutLabelFor('pwd', 'Mot de passe', ['class' => 'form-label'])
-            ->ajoutInput('password', 'pwd', [
-                'id' => 'pwd',
-                'class' => 'form-control',
-                'required' => true
-            ])
+            ->ajoutInput('password', 'pwd', ['class' => 'form-control', 'required' => true])
             ->close()
-
             ->open('text-center mt-4')
             ->ajoutBouton('Se connecter', ['class' => 'btn btn-primary px-5'])
             ->close()
-
             ->finForm();
 
         return $form;

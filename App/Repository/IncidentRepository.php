@@ -15,8 +15,9 @@ class IncidentRepository
 
     public function save(array $data): bool
     {
+        //table = incidents (d'après ton script MySQL)
         $sql = "
-            INSERT INTO incident
+            INSERT INTO incidents
             (description, date, priority, status, pays, city, rue, numrue, type_idtype, users_id, villain_profile_id)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ";
@@ -26,6 +27,18 @@ class IncidentRepository
             return false;
         }
 
+        // villain_profile_id optionnel => NULL si vide
+        $villainId = $data['villain_profile_id'] ?? null;
+        if ($villainId === '' || $villainId === 0) {
+            $villainId = null;
+        }
+
+        //Types :
+        // description/date/priority/status/pays/city/rue = 7 strings
+        // numrue = int
+        // type_idtype = int
+        // users_id = int
+        // villain_profile_id = int (nullable)
         $stmt->bind_param(
             "sssssssiiii",
             $data['description'],
@@ -37,8 +50,8 @@ class IncidentRepository
             $data['rue'],
             $data['numrue'],
             $data['type_idtype'],
-            $data['users_id'],
-            $data['villain_profile_id']
+            $data['users_id'],// clée étrangére
+            $villainId
         );
 
         return $stmt->execute();
