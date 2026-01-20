@@ -158,4 +158,41 @@ class IncidentRepository
         $stmt->bind_param("i", $id);
         return $stmt->execute();
     }
+
+    public function getIncidentsByStatus(string $status): array
+    {
+        $sql = "
+        SELECT
+            i.id,
+            i.description,
+            i.date,
+            i.priority,
+            i.status,
+            i.pays,
+            i.city,
+            i.rue,
+            i.numrue,
+            i.type_idtype,
+            i.users_id,
+            i.villain_profile_id,
+            t.typecol AS type_name,
+            CONCAT(u.firstname, ' ', u.lastname) AS user_name,
+            v.alias AS villain_name
+        FROM incidents i
+        LEFT JOIN type t ON i.type_idtype = t.idtype
+        LEFT JOIN users u ON i.users_id = u.id
+        LEFT JOIN villain_profile v ON i.villain_profile_id = v.id
+        WHERE i.status = ?
+        ORDER BY i.date DESC
+    ";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return []; // sécurité si préparation échoue
+
+        $stmt->bind_param("s", $status);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        return $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+    }
 }
