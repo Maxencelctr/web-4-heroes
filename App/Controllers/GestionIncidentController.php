@@ -31,8 +31,6 @@ class GestionIncidentController
 
         // Vérifier le rôle de l'utilisateur
         $roleId = (int)$_SESSION['user']['role_idrole'];
-
-
         if ($roleId !== 1) {
             http_response_code(403);
             return View::render('pages/403', [
@@ -41,12 +39,21 @@ class GestionIncidentController
             ]);
         }
 
-        // L'utilisateur est admin, on récupère les incidents
-        $incidents = $this->incidentRepository->getAllIncident();
+        // Vérifier si un filtre de statut est présent dans l'URL
+        $statusFilter = $_GET['status'] ?? null;
 
+        // Récupérer les incidents en fonction du filtre
+        if ($statusFilter) {
+            $incidents = $this->incidentRepository->getIncidentsByStatus($statusFilter);
+        } else {
+            $incidents = $this->incidentRepository->getAllIncident();
+        }
+
+        // Afficher la vue avec les incidents et le filtre
         return View::render('pages/gestionincident', [
             'title' => 'Gestion des incidents',
             'incidents' => $incidents,
+            'statusFilter' => $statusFilter,
         ]);
     }
 }
