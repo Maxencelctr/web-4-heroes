@@ -12,7 +12,6 @@ use App\Controllers\InscriptionController;
 use App\Controllers\CitoyensController;
 use App\Controllers\MyAccountController;
 use App\Controllers\AdminDashboardControllers;
-use App\Controllers\InscriptionController;
 use App\Controllers\EncyclopedieController;
 
 $router = new Router();
