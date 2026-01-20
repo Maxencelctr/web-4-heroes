@@ -23,6 +23,8 @@ $router->get('/', [HomeController::class, 'index']);
 // Pages
 $router->get('/citoyens', [CitoyensController::class, 'index']);
 $router->get('/myaccount', [MyAccountController::class, 'index']);
+$router->get('/my-account', [MyAccountController::class, 'index']);
+$router->post('/my-account', [MyAccountController::class, 'index']);
 $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 $router->get('/encyclopedie', [EncyclopedieController::class, 'index']);
 
