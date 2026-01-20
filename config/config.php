@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 return [
     'db_host' => 'localhost',
