@@ -31,6 +31,10 @@ class User {
     // 2. SETTERS (Validation et Sécurité)
     // ==========================================
 
+    public function setId(int $id): void {
+        $this->id = $id;
+    }
+
     public function setEmail(string $email): void {
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->email = $email;

@@ -56,14 +56,22 @@ class LoginController
             ]);
         }
 
-        // Session sécurisée
+        // vérifier le hash
+        if (!password_verify($pwd, $user['pwd'])) {
+            return View::render('pages/login', [
+                'title' => 'Connexion',
+                'form'  => $this->buildForm()->create(),
+                'error' => 'Email ou mot de passe incorrect.'
+            ]);
+        }
+
         $_SESSION['user'] = [
             'id' => (int)$user['id'],
             'role_idrole' => (int)$user['role_idrole'],
             'email' => $user['email']
         ];
 
-        header('Location: /web-4-heros/incident');
+        header('Location: /web-4-heros/myaccount');
         exit;
     }
 
