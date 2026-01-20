@@ -9,6 +9,17 @@ class LoginController
 {
     public function show(): string
     {
+        // Démarre la session si elle n'est pas déjà active
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        // Redirige vers /incident si l'utilisateur est déjà connecté
+        if (isset($_SESSION['user'])) {
+            header('Location: /web-4-heros/incident');
+            exit;
+        }
+
         return View::render('pages/login', [
             'title' => 'Connexion',
             'form' => $this->buildForm()->create()
@@ -17,6 +28,10 @@ class LoginController
 
     public function submit(): string
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $required = ['email', 'pwd'];
 
         if (!Form::validate($_POST, $required)) {
@@ -62,6 +77,10 @@ class LoginController
 
     public function logout(): void
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         session_destroy();
         header('Location: /web-4-heros/login');
         exit;

@@ -13,6 +13,7 @@ use App\Controllers\CitoyensController;
 use App\Controllers\MyAccountController;
 use App\Controllers\AdminDashboardControllers;
 use App\Controllers\EncyclopedieController;
+use App\Controllers\GestionIncidentController;
 
 $router = new Router();
 
@@ -26,10 +27,12 @@ $router->get('/my-account', [MyAccountController::class, 'index']);
 $router->post('/my-account', [MyAccountController::class, 'index']);
 $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 $router->get('/encyclopedie', [EncyclopedieController::class, 'index']);
+$router->get('/gestionincident', [GestionIncidentController::class, 'index']);
 
 // Incident GET + POST
 $router->get('/incident', [IncidentController::class, 'show']);
 $router->post('/incident', [IncidentController::class, 'submit']);
+
 
 // Inscription GET + POST
 $router->get('/inscription', [InscriptionController::class, 'show']);
@@ -38,7 +41,7 @@ $router->post('/inscription', [InscriptionController::class, 'submit']);
 // Connexion GET + POST
 $router->get('/login', [LoginController::class, 'show']);
 $router->post('/login', [LoginController::class, 'submit']);
-$router->get('/logout', [LoginController::class, 'logout']);
+$router->post('/logout', [LoginController::class, 'logout']);
 
 // Dispatch
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
