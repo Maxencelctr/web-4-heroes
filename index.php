@@ -14,6 +14,7 @@ use App\Controllers\MyAccountController;
 use App\Controllers\AdminDashboardControllers;
 use App\Controllers\EncyclopedieController;
 use App\Controllers\GestionIncidentController;
+use App\Controllers\IncidentActionController;
 
 $router = new Router();
 
@@ -33,6 +34,12 @@ $router->get('/gestionincident', [GestionIncidentController::class, 'index']);
 $router->get('/incident', [IncidentController::class, 'show']);
 $router->post('/incident', [IncidentController::class, 'submit']);
 
+// Edit incident
+$router->get('/incident-action/edit', [IncidentActionController::class, 'edit']);
+$router->post('/incident-action/edit', [IncidentActionController::class, 'update']);
+
+// Delete incident
+$router->get('/incident-action/delete', [IncidentActionController::class, 'delete']);
 
 // Inscription GET + POST
 $router->get('/inscription', [InscriptionController::class, 'show']);

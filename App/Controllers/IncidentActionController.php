@@ -1,48 +1,64 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\View;
 use App\Repository\IncidentRepository;
+use App\Core\View;
 
 class IncidentActionController
 {
-    private IncidentRepository $repository;
+    private IncidentRepository $incidentRepository;
 
     public function __construct()
     {
-        $this->repository = new IncidentRepository();
+        $this->incidentRepository = new IncidentRepository();
     }
 
-    // Modifier un incident
-    public function edit(int $id)
+    // Affiche le formulaire
+    public function edit(): string
     {
-        $incident = $this->repository->find($id);
+        $id = (int)($_GET['id'] ?? 0);
+        if ($id <= 0) {
+            http_response_code(400);
+            return 'ID invalide';
+        }
+
+        $incident = $this->incidentRepository->find($id);
         if (!$incident) {
-            echo "Incident non trouvé.";
+            http_response_code(404);
+            return 'Incident introuvable';
+        }
+
+        return View::render('pages/incident_edit', [
+            'incident' => $incident
+        ]);
+    }
+
+    // Met à jour l’incident (POST)
+    public function update(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        if ($id <= 0) {
+            http_response_code(400);
+            echo 'ID invalide';
             return;
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $data = $_POST;
-            if ($this->repository->update($id, $data)) {
-                header("Location: /incident");
-                exit;
-            } else {
-                echo "Erreur lors de la mise à jour.";
-            }
-        }
+        $data = $_POST;
 
-        echo View::render('pages/incidentmodif', ['incident' => $incident]);
+        $this->incidentRepository->update($id, $data);
+
+        header('Location: /web-4-heros/gestionincident');
+        exit;
     }
 
-    // Supprimer un incident
-    public function delete(int $id)
+    public function delete(): void
     {
-        if ($this->repository->delete($id)) {
-            header("Location: /incident");
-            exit;
-        } else {
-            echo "Erreur lors de la suppression.";
+        $id = (int)($_GET['id'] ?? 0);
+        if ($id > 0) {
+            $this->incidentRepository->delete($id);
         }
+
+        header('Location: /web-4-heros/gestionincident');
+        exit;
     }
 }

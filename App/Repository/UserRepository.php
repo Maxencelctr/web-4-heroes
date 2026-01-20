@@ -155,4 +155,10 @@ class UserRepository
         return $stmt->execute();
     }
 
+    public function findAll(): array
+    {
+        $result = $this->conn->query("SELECT id, firstname, lastname FROM users ORDER BY firstname, lastname");
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
 }
