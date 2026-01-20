@@ -52,7 +52,7 @@ class Router
         // Sécurité : si le chemin est invalide, on retourne "/"
         $path = $path === false || $path === null ? '/' : $path;
 
-        // 🔥 Suppression du dossier racine du projet (ex: /web-4-heros)
+        // Suppression du dossier racine du projet (ex: /web-4-heros)
         $baseFolder = '/web-4-heros';
         if (str_starts_with($path, $baseFolder)) {
             $path = substr($path, strlen($baseFolder));
