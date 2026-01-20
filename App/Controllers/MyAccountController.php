@@ -3,123 +3,127 @@ namespace App\Controllers;
 
 use App\Core\Form;
 use App\Core\View;
+use App\Core\User;
+use App\Repository\UserRepository;
 
-class MyAccountController
-{
-    public function index(): string
+class MyAccountController {
+    private $repo = null;
+
+    // Récupération du Repo (Lazy Loading)
+    private function getRepo(): UserRepository {
+        if ($this->repo === null) {
+            // Utilise le UserRepository basé sur mysqli et la classe Database
+            $this->repo = new UserRepository();
+        }
+        return $this->repo;
+    }
+
+    /**
+     * Récupère l'id utilisateur depuis la session sans modifier LoginController
+     * Gère plusieurs formats possibles: $_SESSION['user']['id'], $_SESSION['user_id'], $_SESSION['id']
+     */
+    private function getLoggedInUserIdFromSession(): ?int
     {
-        // Simulation utilisateur (plus tard : BDD / Session)
-        $user = [
-            'lastname'   => 'Dupont',
-            'firstname'  => 'Jean',
-            'gender'     => 'homme',
-            'birthday'   => '1990-05-15',
-            'email'      => 'jean.dupont@email.fr',
-            'phone'      => '0612345678',
-            'numrue'     => '123',
-            'rue'        => 'Rue de la République',
-            'complement' => 'Bâtiment A, Appt 42',
-            'codepostal' => '75001',
-            'ville'      => 'Paris',
-            'pays'       => 'France',
-            'newsletter' => 'activer'
-        ];
+        if (isset($_SESSION['user']) && is_array($_SESSION['user']) && isset($_SESSION['user']['id'])) {
+            return (int)$_SESSION['user']['id'];
+        }
+        if (isset($_SESSION['user_id'])) {
+            return (int)$_SESSION['user_id'];
+        }
+        if (isset($_SESSION['id'])) {
+            return (int)$_SESSION['id'];
+        }
+        return null;
+    }
 
+    public function index(): string {
+        // 1. On vérifie si l'utilisateur est connecté sans imposer un format de session unique
+        $userId = $this->getLoggedInUserIdFromSession();
+        if ($userId === null) {
+            header('Location: /web-4-heros/login');
+            exit;
+        }
+
+        // 2. On récupère les vraies données de la BDD
+        $user = $this->getRepo()->findById($userId);
+
+        // 3. Si le formulaire est envoyé
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            try {
+                // Mise à jour de l'objet User avec les nouvelles données du formulaire
+                $user->setEmail($_POST['email']);
+                $user->setPhone($_POST['phone']);
+                $user->setNumrue((int)$_POST['numrue']);
+                $user->setRue($_POST['rue']);
+                $user->setCodepostal((int)$_POST['codepostal']);
+                $user->setVille($_POST['ville']);
+                $user->setPays($_POST['pays']);
+
+                if ($this->getRepo()->update($user)) {
+                    $success = "Profil mis à jour avec succès !";
+                }
+            } catch (\Exception $e) {
+                $error = $e->getMessage();
+            }
+        }
+
+        // 4. Génération du formulaire avec les valeurs de l'objet $user
         $form = new Form();
 
-        $form
-            ->debutForm('post', '/my-account/update', [
-                'enctype' => 'multipart/form-data'
-            ])
-
-            // ----- INFOS NON MODIFIABLES -----
+        $form->debutForm('POST', '/web-4-heros/my-account')
+            // --- INFOS NON MODIFIABLES (on utilise les getters de l'objet) ---
+            ->open('mb-3')
             ->ajoutLabelFor('lastname', 'Nom')
-            ->ajoutInput('text', 'lastname', [
-                'value' => $user['lastname'],
-                'disabled' => true
-            ])
+            ->ajoutInput('text', 'lastname', ['value' => $user->getLastname(), 'disabled' => true, 'class' => 'form-control'])
+            ->close()
 
-            ->ajoutLabelFor('firstname', 'Prénom')
-            ->ajoutInput('text', 'firstname', [
-                'value' => $user['firstname'],
-                'disabled' => true
-            ])
-
-            ->ajoutLabelFor('gender', 'Genre')
-            ->ajoutSelect('gender', [
-                'homme' => 'Homme',
-                'femme' => 'Femme',
-                'autre' => 'Autre'
-            ], [
-                'disabled' => true
-            ])
-
-            ->ajoutLabelFor('birthday', 'Date de naissance')
-            ->ajoutInput('date', 'birthday', [
-                'value' => $user['birthday'],
-                'disabled' => true
-            ])
-
-            // ----- INFOS MODIFIABLES -----
+            // --- INFOS MODIFIABLES ---
+            ->open('mb-3')
             ->ajoutLabelFor('email', 'Adresse email')
-            ->ajoutInput('email', 'email', [
-                'value' => $user['email'],
-                'required' => true
-            ])
+            ->ajoutInput('email', 'email', ['value' => $user->getEmail(), 'required' => true, 'class' => 'form-control'])
+            ->close()
 
-            ->ajoutLabelFor('phone', 'Téléphone')
-            ->ajoutInput('tel', 'phone', [
-                'value' => $user['phone']
-            ])
+            ->row()
+                ->col('col-md-6 mb-3')
+                    ->ajoutLabelFor('phone', 'Téléphone')
+                    ->ajoutInput('text', 'phone', ['value' => $user->getPhone(), 'class' => 'form-control'])
+                ->close()
+                ->col('col-md-3 mb-3')
+                    ->ajoutLabelFor('numrue', 'Numéro de rue')
+                    ->ajoutInput('number', 'numrue', ['value' => (string)$user->getNumrue(), 'class' => 'form-control', 'min' => 0])
+                ->close()
+                ->col('col-md-3 mb-3')
+                    ->ajoutLabelFor('codepostal', 'Code postal')
+                    ->ajoutInput('number', 'codepostal', ['value' => (string)$user->getCodepostal(), 'class' => 'form-control', 'min' => 0])
+                ->close()
+            ->close()
 
-            // ----- ADRESSE -----
-            ->ajoutLabelFor('numrue', 'Numéro de rue')
-            ->ajoutInput('text', 'numrue', ['value' => $user['numrue']])
-
+            ->open('mb-3')
             ->ajoutLabelFor('rue', 'Rue')
-            ->ajoutInput('text', 'rue', ['value' => $user['rue']])
+            ->ajoutInput('text', 'rue', ['value' => $user->getRue(), 'class' => 'form-control'])
+            ->close()
 
-            ->ajoutLabelFor('complement', 'Complément')
-            ->ajoutInput('text', 'complement', [
-                'value' => $user['complement'],
-                'placeholder' => 'Optionnel'
-            ])
+            ->row()
+                ->col('col-md-6 mb-3')
+                    ->ajoutLabelFor('ville', 'Ville')
+                    ->ajoutInput('text', 'ville', ['value' => $user->getVille(), 'class' => 'form-control'])
+                ->close()
+                ->col('col-md-6 mb-3')
+                    ->ajoutLabelFor('pays', 'Pays')
+                    ->ajoutInput('text', 'pays', ['value' => $user->getPays(), 'class' => 'form-control'])
+                ->close()
+            ->close()
 
-            ->ajoutLabelFor('codepostal', 'Code postal')
-            ->ajoutInput('text', 'codepostal', ['value' => $user['codepostal']])
-
-            ->ajoutLabelFor('ville', 'Ville')
-            ->ajoutInput('text', 'ville', ['value' => $user['ville']])
-
-            ->ajoutLabelFor('pays', 'Pays')
-            ->ajoutInput('text', 'pays', ['value' => $user['pays']])
-
-            // ----- PHOTO -----
-            ->ajoutLabelFor('photo', 'Changer la photo de profil')
-            ->ajoutInput('file', 'photo', [
-                'accept' => 'image/*'
-            ])
-
-            // ----- PRÉFÉRENCES -----
-            ->ajoutLabelFor('newsletter', 'Newsletter')
-            ->ajoutSelect('newsletter', [
-                'activer' => 'Activée',
-                'desactiver' => 'Désactivée'
-            ])
-
-            // ----- ACTIONS -----
-            ->ajoutBouton('Enregistrer les modifications', [
-                'type' => 'submit'
-            ])
-            ->ajoutBouton('Annuler', [
-                'type' => 'reset'
-            ])
-
+            ->open('text-center mt-4')
+            ->ajoutBouton('Enregistrer les modifications', ['type' => 'submit', 'class' => 'btn btn-success px-4'])
+            ->close()
             ->finForm();
 
         return View::render('pages/myaccount', [
             'title' => 'Mon compte',
-            'form'  => $form->create()
+            'form'  => $form->create(),
+            'success' => $success ?? null,
+            'error' => $error ?? null
         ]);
     }
 }

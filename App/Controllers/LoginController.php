@@ -53,13 +53,13 @@ class LoginController
             ]);
         }
 
-        //  session
-        // session
-        $_SESSION['user_id'] = (int)$user['id'];
-        $_SESSION['role_idrole'] = (int)$user['role_idrole'];
-        $_SESSION['user_email'] = $user['email'];
+        $_SESSION['user'] = [
+            'id' => (int)$user['id'],
+            'role_idrole' => (int)$user['role_idrole'],
+            'email' => $user['email']
+        ];
 
-        header('Location: /web-4-heros/incident');
+        header('Location: /web-4-heros/myaccount');
         exit;
     }
 

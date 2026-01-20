@@ -58,8 +58,21 @@ class InscriptionController
             ]);
         }
 
-        // Redirection après succès
-        header('Location: /web-4-heros/incident');
+        // Auto-connexion immédiate du nouvel utilisateur
+        // On récupère l'utilisateur juste créé via son email
+        $createdUser = $userRepo->findByEmail($_POST['email']);
+        if ($createdUser) {
+            // Sécurise la session et pose les mêmes clés que le LoginController
+            if (function_exists('session_regenerate_id')) {
+                @session_regenerate_id(true);
+            }
+            $_SESSION['user_id'] = (int)$createdUser['id'];
+            $_SESSION['role_idrole'] = (int)$createdUser['role_idrole'];
+            $_SESSION['user_email'] = $createdUser['email'];
+        }
+
+        // Redirection après succès: aller vers la page citoyens
+        header('Location: /web-4-heros/citoyens');
         exit;
     }
 

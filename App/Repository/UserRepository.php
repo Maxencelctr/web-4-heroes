@@ -2,6 +2,7 @@
 namespace App\Repository;
 
 use App\Core\Database;
+use App\Core\User;
 use mysqli;
 
 class UserRepository
@@ -73,6 +74,85 @@ class UserRepository
         $user = $result->fetch_assoc();
 
         return $user ?: null;
+    }
+
+    /**
+     * Récupère un utilisateur par son id et le mappe vers un objet User
+     */
+    public function findById(int $id): ?User
+    {
+        $sql = "SELECT * FROM users WHERE id = ? LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return null;
+        }
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        if (!$row) {
+            return null;
+        }
+
+        $user = new User();
+        // Champs minimaux pour l'affichage et la mise à jour
+        $user->setId((int)$row['id']);
+        $user->setEmail($row['email']);
+        // Si des champs sont null/vides en BDD, on fournit des valeurs par défaut sûres
+        $user->setLastname(isset($row['lastname']) ? (string)$row['lastname'] : '');
+        $user->setPhone(isset($row['phone']) ? (string)$row['phone'] : '');
+        $user->setNumrue(isset($row['numrue']) && $row['numrue'] !== '' ? (int)$row['numrue'] : 0);
+        $user->setRue(isset($row['rue']) ? (string)$row['rue'] : '');
+        $user->setCodepostal(isset($row['codepostal']) && $row['codepostal'] !== '' ? (int)$row['codepostal'] : 0);
+        $user->setVille(isset($row['ville']) ? (string)$row['ville'] : '');
+        $user->setPays(isset($row['pays']) ? (string)$row['pays'] : '');
+        $user->setNewsletterSubscribersId(isset($row['newsletter_subscribers_id']) && $row['newsletter_subscribers_id'] !== ''
+            ? (int)$row['newsletter_subscribers_id']
+            : null);
+
+        return $user;
+    }
+
+    /**
+     * Met à jour les informations principales d'un utilisateur.
+     * Ne modifie que les champs édités sur la page Mon compte.
+     */
+    public function update(User $user): bool
+    {
+        $sql = "UPDATE users
+                SET email = ?, phone = ?, numrue = ?, rue = ?, codepostal = ?, ville = ?, pays = ?, newsletter_subscribers_id = ?
+                WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+
+        $email = $user->getEmail();
+        $phone = $user->getPhone();
+        $numrue = $user->getNumrue();
+        $rue = $user->getRue();
+        $codepostal = $user->getCodepostal();
+        $ville = $user->getVille();
+        $pays = $user->getPays();
+        $newsletterId = $user->getNewsletterSubscribersId(); // peut être null
+        $id = $user->getId();
+
+        // Types: s = string, i = int. newsletter peut être null → utiliser bind_param avec types et set null via null variable
+        $stmt->bind_param(
+            "ssisissii",
+            $email,
+            $phone,
+            $numrue,
+            $rue,
+            $codepostal,
+            $ville,
+            $pays,
+            $newsletterId,
+            $id
+        );
+
+        return $stmt->execute();
     }
 
 }
