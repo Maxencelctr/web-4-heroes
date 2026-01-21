@@ -8,7 +8,8 @@ include 'config/config.php';
     <meta charset="utf-8">
     <title>Heroes SOS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="/public/CSS/style.css">
+    <!-- Utilisation de chemins absolus avec le préfixe du projet pour éviter les 404 -->
+    <link rel="stylesheet" href="/web-4-heros/public/CSS/style.css">
 
 </head>
 <body>
@@ -39,8 +40,8 @@ include 'config/config.php';
                 </ul>
 
                 <!-- Logo centré sur PC -->
-                <a class="navbar-brand mx-auto d-none d-lg-block" href="/">
-                    <img src="public/img/logo.png" alt="Heroes SOS" height="60">
+                <a class="navbar-brand mx-auto d-none d-lg-block" href="/web-4-heros/">
+                    <img src="/web-4-heros/public/img/logo.png" alt="Heroes SOS" height="60">
                 </a>
 
                 <!-- Menu droite -->
@@ -56,8 +57,8 @@ include 'config/config.php';
             </div>
 
             <!-- Logo visible uniquement sur mobile -->
-            <a class="navbar-brand d-lg-none mx-auto" href="/">
-                <img src="public/img/logo.png" alt="Heroes SOS" height="50">
+            <a class="navbar-brand d-lg-none mx-auto" href="/web-4-heros/">
+                <img src="/web-4-heros/public/img/logo.png" alt="Heroes SOS" height="50">
             </a>
 
         </div>
