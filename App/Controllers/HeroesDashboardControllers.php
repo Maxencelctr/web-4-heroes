@@ -18,13 +18,15 @@ class HeroesDashboardControllers
             exit;
         }
 
-        // Vérifier le rôle de l'utilisateur
-        $roleId = (int)$_SESSION['user']['role_idrole'];
-        if ($roleId >= 2) {
+        // DÉFINITION DU ROLE
+        $roleId = (int) $_SESSION['user']['role_idrole'];
+
+        // Autoriser uniquement les rôles 1 et 2
+        if (!in_array($roleId, [1, 2], true)) {
             http_response_code(403);
             return View::render('pages/403', [
                 'title' => 'Accès refusé',
-                'message' => 'Seul les heroes peut accéder à cette page.'
+                'message' => 'Seul hero/admin peut accéder à cette page.'
             ]);
         }
 
