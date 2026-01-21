@@ -15,6 +15,7 @@ use App\Controllers\AdminDashboardControllers;
 use App\Controllers\EncyclopedieController;
 use App\Controllers\GestionIncidentController;
 use App\Controllers\IncidentActionController;
+use App\Controllers\HeroesDashboardControllers;
 
 $router = new Router();
 
@@ -29,6 +30,7 @@ $router->post('/my-account', [MyAccountController::class, 'index']);
 $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 $router->get('/encyclopedie', [EncyclopedieController::class, 'index']);
 $router->get('/gestionincident', [GestionIncidentController::class, 'index']);
+$router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']);
 
 // Incident GET + POST
 $router->get('/incident', [IncidentController::class, 'show']);
