@@ -51,6 +51,7 @@ class IncidentController
         $villainId = $_POST['villain_profile_id'] ?? null;
         $villainId = ($villainId === '' || $villainId === null) ? 1 : (int)$villainId;
 
+        // Préparer les données de l'incident
         $data = [
             'description' => $_POST['description'],
             'date' => $dateSql,
@@ -66,6 +67,19 @@ class IncidentController
         ];
 
         $repo = new IncidentRepository();
+
+        // ======================
+        // Vérification doublon par lieu
+        // ======================
+        if ($repo->isDuplicateIncident($data)) {
+            return View::render('pages/incident', [
+                'title' => 'Déclaration d’un incident',
+                'form'  => $this->buildForm($typeOptions, $villainOptions)->create(),
+                'error' => 'Un incident a déjà été déclaré par un autre citoyen à ce lieu Mercie de Votre Participation.'
+            ]);
+        }
+
+        // Enregistrer l'incident
         if ($repo->save($data)) {
             header('Location: /web-4-heros/incident?success=1');
             exit;
