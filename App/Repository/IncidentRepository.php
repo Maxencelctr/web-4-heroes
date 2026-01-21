@@ -13,8 +13,10 @@ class IncidentRepository
         $this->conn = Database::getConnection();
     }
 
-    // Récupérer tous les incidents
-    public function getAllIncident(): array
+    /**
+     * Récupérer tous les incidents
+     */
+    public function getAllIncidents(): array
     {
         $sql = "
             SELECT
@@ -23,6 +25,7 @@ class IncidentRepository
                 i.date,
                 i.priority,
                 i.status,
+                i.success,
                 i.pays,
                 i.city,
                 i.rue,
@@ -37,22 +40,26 @@ class IncidentRepository
             LEFT JOIN type t ON i.type_idtype = t.idtype
             LEFT JOIN users u ON i.users_id = u.id
             LEFT JOIN villain_profile v ON i.villain_profile_id = v.id
+            ORDER BY i.date DESC
         ";
 
         $result = $this->conn->query($sql);
-        return $result->fetch_all(MYSQLI_ASSOC);
+        return $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
     }
 
-    // Trouver un incident par ID
+    /**
+     * Trouver un incident par ID
+     */
     public function find(int $id): ?array
     {
-        $stmt = $this->conn->prepare("
+        $sql = "
             SELECT
                 i.id,
                 i.description,
                 i.date,
                 i.priority,
                 i.status,
+                i.success,
                 i.pays,
                 i.city,
                 i.rue,
@@ -68,46 +75,67 @@ class IncidentRepository
             LEFT JOIN users u ON i.users_id = u.id
             LEFT JOIN villain_profile v ON i.villain_profile_id = v.id
             WHERE i.id = ?
-        ");
+        ";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return null;
+        }
+
         $stmt->bind_param("i", $id);
         $stmt->execute();
+
         $result = $stmt->get_result();
-        return $result->fetch_assoc() ?: null;
+        return $result ? $result->fetch_assoc() : null;
     }
 
-    // Ajouter un incident
+    /**
+     * Ajouter un incident
+     */
     public function save(array $data): bool
     {
         $sql = "
             INSERT INTO incidents
-            (description, date, priority, status, pays, city, rue, numrue, type_idtype, users_id, villain_profile_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (
+                description, date, priority, status, success,
+                pays, city, rue, numrue,
+                type_idtype, users_id, villain_profile_id
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ";
+
         $stmt = $this->conn->prepare($sql);
-        if (!$stmt) return false;
+        if (!$stmt) {
+            return false;
+        }
 
         $villainId = $data['villain_profile_id'] ?? null;
-        if ($villainId === '' || $villainId === 0) $villainId = null;
+        if ($villainId === '' || $villainId === 0) {
+            $villainId = null;
+        }
 
         $stmt->bind_param(
-            "sssssssiiii",
-            $data['description'],
-            $data['date'],
-            $data['priority'],
-            $data['status'],
-            $data['pays'],
-            $data['city'],
-            $data['rue'],
-            $data['numrue'],
-            $data['type_idtype'],
-            $data['users_id'],
-            $villainId
+            "ssssssssiiii",
+            $data['description'],     // s
+            $data['date'],            // s (DATETIME)
+            $data['priority'],        // s (VARCHAR recommandé)
+            $data['status'],          // s (ENUM)
+            $data['success'],         // s (ENUM)
+            $data['pays'],            // s
+            $data['city'],            // s
+            $data['rue'],             // s
+            $data['numrue'],          // i
+            $data['type_idtype'],     // i
+            $data['users_id'],        // i
+            $villainId                // i (nullable)
         );
 
         return $stmt->execute();
     }
 
-    // Mettre à jour un incident
+    /**
+     * Mettre à jour un incident
+     */
     public function update(int $id, array $data): bool
     {
         $sql = "
@@ -116,6 +144,7 @@ class IncidentRepository
                 date = ?,
                 priority = ?,
                 status = ?,
+                success = ?,
                 pays = ?,
                 city = ?,
                 rue = ?,
@@ -127,67 +156,84 @@ class IncidentRepository
         ";
 
         $stmt = $this->conn->prepare($sql);
-        if (!$stmt) return false;
+        if (!$stmt) {
+            return false;
+        }
 
         $villainId = $data['villain_profile_id'] ?? null;
-        if ($villainId === '' || $villainId === 0) $villainId = null;
+        if ($villainId === '' || $villainId === 0) {
+            $villainId = null;
+        }
 
         $stmt->bind_param(
-            "sssssssiiiii",
-            $data['description'],
-            $data['date'],
-            $data['priority'],
-            $data['status'],
-            $data['pays'],
-            $data['city'],
-            $data['rue'],
-            $data['numrue'],
-            $data['type_idtype'],
-            $data['users_id'],
-            $villainId,
-            $id
+            "ssssssssiiiii",
+            $data['description'],     // s
+            $data['date'],            // s
+            $data['priority'],        // s
+            $data['status'],          // s
+            $data['success'],         // s
+            $data['pays'],            // s
+            $data['city'],            // s
+            $data['rue'],             // s
+            $data['numrue'],          // i
+            $data['type_idtype'],     // i
+            $data['users_id'],        // i
+            $villainId,               // i
+            $id                        // i
         );
 
         return $stmt->execute();
     }
 
-    // Supprimer un incident
+    /**
+     * Supprimer un incident
+     */
     public function delete(int $id): bool
     {
         $stmt = $this->conn->prepare("DELETE FROM incidents WHERE id = ?");
+        if (!$stmt) {
+            return false;
+        }
+
         $stmt->bind_param("i", $id);
         return $stmt->execute();
     }
 
+    /**
+     * Récupérer les incidents par statut
+     */
     public function getIncidentsByStatus(string $status): array
     {
         $sql = "
-        SELECT
-            i.id,
-            i.description,
-            i.date,
-            i.priority,
-            i.status,
-            i.pays,
-            i.city,
-            i.rue,
-            i.numrue,
-            i.type_idtype,
-            i.users_id,
-            i.villain_profile_id,
-            t.typecol AS type_name,
-            CONCAT(u.firstname, ' ', u.lastname) AS user_name,
-            v.alias AS villain_name
-        FROM incidents i
-        LEFT JOIN type t ON i.type_idtype = t.idtype
-        LEFT JOIN users u ON i.users_id = u.id
-        LEFT JOIN villain_profile v ON i.villain_profile_id = v.id
-        WHERE i.status = ?
-        ORDER BY i.date DESC
-    ";
+            SELECT
+                i.id,
+                i.description,
+                i.date,
+                i.priority,
+                i.status,
+                i.success,
+                i.pays,
+                i.city,
+                i.rue,
+                i.numrue,
+                i.type_idtype,
+                i.users_id,
+                i.villain_profile_id,
+                t.typecol AS type_name,
+                CONCAT(u.firstname, ' ', u.lastname) AS user_name,
+                v.alias AS villain_name
+            FROM incidents i
+            LEFT JOIN type t ON i.type_idtype = t.idtype
+            LEFT JOIN users u ON i.users_id = u.id
+            LEFT JOIN villain_profile v ON i.villain_profile_id = v.id
+            WHERE i.status = ?
+            ORDER BY i.date DESC
+        ";
 
         $stmt = $this->conn->prepare($sql);
-        if (!$stmt) return []; // sécurité si préparation échoue
+        if (!$stmt) {
+            return [];
+        }
 
         $stmt->bind_param("s", $status);
         $stmt->execute();

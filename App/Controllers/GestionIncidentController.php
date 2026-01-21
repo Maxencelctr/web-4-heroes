@@ -46,8 +46,9 @@ class GestionIncidentController
         if ($statusFilter) {
             $incidents = $this->incidentRepository->getIncidentsByStatus($statusFilter);
         } else {
-            $incidents = $this->incidentRepository->getAllIncident();
+            $incidents = $this->incidentRepository->getAllIncidents();
         }
+
 
         // Afficher la vue avec les incidents et le filtre
         return View::render('pages/gestionincident', [

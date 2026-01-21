@@ -29,62 +29,101 @@ $form = new Form();
 // --- Formulaire ---
 echo $form->debutForm('post', "/web-4-heros/incident-action/edit?id={$incident['id']}", ['class' => 'needs-validation'])
 
-        // Description
-        ->ajoutLabelFor('description', 'Description :')
-        ->ajoutInput('text', 'description', ['value' => $incident['description'], 'required' => true, 'class' => 'form-control'])
+    // Description
+    ->ajoutLabelFor('description', 'Description :')
+    ->ajoutInput('text', 'description', [
+        'value' => $incident['description'],
+        'required' => true,
+        'class' => 'form-control'
+    ])
 
-        // Date et heure
-        ->ajoutLabelFor('date', 'Date et heure :')
-        ->ajoutInput('datetime-local', 'date', [
-                'value' => date('Y-m-d\TH:i', strtotime($incident['date'])),
-                'required' => true,
-                'class' => 'form-control'
-        ])
+    // Date et heure
+    ->ajoutLabelFor('date', 'Date et heure :')
+    ->ajoutInput('datetime-local', 'date', [
+        'value' => date('Y-m-d\TH:i', strtotime($incident['date'])),
+        'required' => true,
+        'class' => 'form-control'
+    ])
 
-        // Priorité
-        ->ajoutLabelFor('priority', 'Priorité :')
-        ->ajoutSelect('priority', [
-                'Low'  => 'Low',
-                'Mid'  => 'Mid',
-                'High' => 'High'
-        ], ['class' => 'form-control', 'required' => true], $incident['priority'])
+    // Priorité
+    ->ajoutLabelFor('priority', 'Priorité :')
+    ->ajoutSelect('priority', [
+        'Low'  => 'Low',
+        'Mid'  => 'Mid',
+        'High' => 'High'
+    ], ['class' => 'form-control', 'required' => true], $incident['priority'])
 
-        // Status
-        ->ajoutLabelFor('status', 'Status :')
-        ->ajoutSelect('status', [
-                'open'     => 'Open',
-                'progress' => 'Progress',
-                'close'    => 'Close'
-        ], ['class' => 'form-control', 'required' => true], $incident['status'])
+    // Status
+    ->ajoutLabelFor('status', 'Status :')
+    ->ajoutSelect('status', [
+        'open'     => 'Open',
+        'progress' => 'Progress',
+        'close'    => 'Close'
+    ], ['class' => 'form-control', 'required' => true], $incident['status'])
 
-        // Pays
-        ->ajoutLabelFor('pays', 'Pays :')
-        ->ajoutInput('text', 'pays', ['value' => $incident['pays'], 'required' => true, 'class' => 'form-control'])
+    // SUCCESS
+    ->ajoutLabelFor('success', 'Succès de l’intervention :')
+    ->ajoutSelect('success', [
+        'None'   => 'Non défini',
+        'echoue' => 'Échoué',
+        'reussi' => 'Réussi'
+    ], ['class' => 'form-control', 'required' => true], $incident['success'])
 
-        // Ville
-        ->ajoutLabelFor('city', 'Ville :')
-        ->ajoutInput('text', 'city', ['value' => $incident['city'], 'required' => true, 'class' => 'form-control'])
+    // Pays
+    ->ajoutLabelFor('pays', 'Pays :')
+    ->ajoutInput('text', 'pays', [
+        'value' => $incident['pays'],
+        'required' => true,
+        'class' => 'form-control'
+    ])
 
-        // Rue
-        ->ajoutLabelFor('rue', 'Rue :')
-        ->ajoutInput('text', 'rue', ['value' => $incident['rue'], 'required' => true, 'class' => 'form-control'])
+    // Ville
+    ->ajoutLabelFor('city', 'Ville :')
+    ->ajoutInput('text', 'city', [
+        'value' => $incident['city'],
+        'required' => true,
+        'class' => 'form-control'
+    ])
 
-        // Numéro de rue
-        ->ajoutLabelFor('numrue', 'Numéro de rue :')
-        ->ajoutInput('number', 'numrue', ['value' => $incident['numrue'], 'required' => true, 'class' => 'form-control'])
+    // Rue
+    ->ajoutLabelFor('rue', 'Rue :')
+    ->ajoutInput('text', 'rue', [
+        'value' => $incident['rue'],
+        'required' => true,
+        'class' => 'form-control'
+    ])
 
-        // Type
-        ->ajoutLabelFor('type_idtype', 'Type :')
-        ->ajoutSelect('type_idtype', $typeOptions, ['class' => 'form-control', 'required' => true], $incident['type_idtype'])
+    // Numéro de rue
+    ->ajoutLabelFor('numrue', 'Numéro de rue :')
+    ->ajoutInput('number', 'numrue', [
+        'value' => $incident['numrue'],
+        'required' => true,
+        'class' => 'form-control'
+    ])
 
-        // Utilisateur
-        ->ajoutLabelFor('users_id', 'Utilisateur :')
-        ->ajoutSelect('users_id', $userOptions, ['class' => 'form-control', 'required' => true], $incident['users_id'])
+    // Type
+    ->ajoutLabelFor('type_idtype', 'Type :')
+    ->ajoutSelect('type_idtype', $typeOptions, [
+        'class' => 'form-control',
+        'required' => true
+    ], $incident['type_idtype'])
 
-        // Vilain
-        ->ajoutLabelFor('villain_profile_id', 'Vilain :')
-        ->ajoutSelect('villain_profile_id', $villainOptions, ['class' => 'form-control'], $incident['villain_profile_id'] ?? '')
+    // Utilisateur
+    ->ajoutLabelFor('users_id', 'Utilisateur :')
+    ->ajoutSelect('users_id', $userOptions, [
+        'class' => 'form-control',
+        'required' => true
+    ], $incident['users_id'])
 
-        ->ajoutBouton('Enregistrer', ['class' => 'btn btn-primary mt-3'])
-        ->finForm()
-        ->create();
+    // Vilain
+    ->ajoutLabelFor('villain_profile_id', 'Vilain :')
+    ->ajoutSelect(
+        'villain_profile_id',
+        $villainOptions,
+        ['class' => 'form-control'],
+        $incident['villain_profile_id'] ?? ''
+    )
+
+    ->ajoutBouton('Enregistrer', ['class' => 'btn btn-primary mt-3'])
+    ->finForm()
+    ->create();
