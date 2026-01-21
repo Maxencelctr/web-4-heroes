@@ -241,4 +241,23 @@ class IncidentRepository
         $result = $stmt->get_result();
         return $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
     }
+
+    // doublon
+    public function isDuplicateIncident(array $data): bool
+    {
+        $incidents = $this->getAllIncidents();
+
+        foreach ($incidents as $incident) {
+            $incidentLieu = $incident['pays'] . '|' . $incident['city'] . '|' . $incident['rue'] . '|' . $incident['numrue'];
+            $newLieu = $data['pays'] . '|' . $data['city'] . '|' . $data['rue'] . '|' . $data['numrue'];
+
+            if ($incidentLieu === $newLieu) {
+                return true; // doublon trouvé
+            }
+        }
+
+        return false; // aucun doublon
+    }
+
+
 }
