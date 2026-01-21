@@ -1,4 +1,3 @@
-
 <div class="hero-banner">
     <h2>Répertoire des Héros et Vilains</h2>
     <p>Vous êtes protégé par Heroes SOS. La plateforme qui connecte citoyens et super-héros en cas de danger.</p>
@@ -13,16 +12,14 @@
     <div class="search-bar">
         <input type="text" class="search-input" placeholder="Rechercher un héros ou vilain..." id="searchInput" oninput="filterCards()">
     </div>
-
-    <!-- HÉROS -->
     <div id="heroesGrid" class="grid">
-        <?php if (!empty($heroes)): ?>
+        <?php if (!empty($heroes)): ?>9
             <?php foreach ($heroes as $hero): ?>
                 <?php
                     $initials = strtoupper(substr($hero['alias'], 0, 2));
-                $photoFile = !empty($hero['photo_path']) ? $hero['photo_path'] : 'defaults.jpg';
-                $profileImg = '/web-4-heros/public/uploads/profiles/' . $photoFile;
-                    $displayName = $hero['name'] ?? $hero['alias'];
+                    $photoFile = !empty($hero['photo_path']) ? $hero['photo_path'] : 'defaults.jpg';
+                    $profileImg = '/web-4-heros/public/uploads/profiles/' . $photoFile;
+                    $displayName = $hero['alias'] ?? $hero['alias'];
                 ?>
                 <div class="card" data-name="<?= htmlspecialchars($displayName) ?>">
                     <div class="card-header">
@@ -48,17 +45,15 @@
             <p class="no-data">Aucun héros disponible pour le moment.</p>
         <?php endif; ?>
     </div>
-
-    <!-- VILAINS -->
     <div id="villainsGrid" class="grid hidden">
         <?php if (!empty($villains)): ?>
             <?php foreach ($villains as $villain): ?>
                 <?php
-                    $initials = strtoupper(substr($villain['name'], 0, 1) . substr($villain['alias'], 0, 1));
+                    $initials = strtoupper(substr($villain['alias'], 0, 1) . substr($villain['alias'], 0, 1));
                     $photoFile = !empty($villain['photo_path']) ? $villain['photo_path'] : 'defaults.jpg';
                     $profileImg = '/web-4-heros/public/uploads/profiles/' . $photoFile;
                     
-                    $displayName = $villain['name'] ?? $villain['alias'];
+                    $displayName = $villain['alias'] ?? $villain['alias'];
                 ?>
                 <div class="card villain" data-name="<?= htmlspecialchars($displayName) ?>">
                     <div class="card-header">

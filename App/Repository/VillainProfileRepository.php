@@ -12,27 +12,39 @@ class VillainProfileRepository
     {
         $this->conn = Database::getConnection();
     }
-
-    /**
-     * Récupère tous les vilains (pour remplir un select)
-     */
-    public function findAll(): array
+    public function getAllVillains(): array
     {
-        $sql = "SELECT id, alias FROM villain_profile ORDER BY alias";
-        $result = $this->conn->query($sql);
+        $sql = "
+            SELECT 
+                id,
+                alias,
+                name,
+                specialty,
+                sector,
+                description,
+                photo_path
+            FROM villain_profile
+            ORDER BY name ASC
+        ";
 
-        if (!$result) {
-            return [];
+        $result = $this->conn->query($sql);
+        $villains = [];
+
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                if (empty($row['photo_path'])) {
+                    $row['photo_path'] = 'defaults.jpg';
+                }
+                $villains[] = $row;
+            }
         }
 
-        return $result->fetch_all(MYSQLI_ASSOC);
+        return $villains;
     }
-
-    /**
-     * Sauvegarde un profil de vilain
-     */
     public function save(array $data): bool
     {
+        $photoPath = !empty($data['photo_path']) ? $data['photo_path'] : 'defaults.jpg';
+
         $sql = "
             INSERT INTO villain_profile
             (alias, name, specialty, sector, description, photo_path)
@@ -51,7 +63,7 @@ class VillainProfileRepository
             $data['specialty'],
             $data['sector'],
             $data['description'],
-            $data['photo_path']
+            $photoPath
         );
 
         return $stmt->execute();
