@@ -13,7 +13,7 @@
 
     <div class="row text-center mb-4 p-3">
         <div class="col-md-4 col-6 mb-3">
-            <a href="#" class="btn btn-outline-warning w-100">intervention</a>
+            <a href="/web-4-heros/herointervention" class="btn btn-outline-warning w-100">intervention</a>
         </div>
         <div class="col-md-4 col-6 mb-3 ">
             <a href="#" class="btn btn-outline-warning w-100">heros profille</a>
