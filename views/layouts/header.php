@@ -29,7 +29,7 @@ include 'config/config.php';
                 <!-- Menu gauche -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-center text-lg-start">
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/">Accueil</a>
+                        <a class="nav-link" href="/web-4-heros/heroesdashboard">Accueil</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/web-4-heros/Daschboard">Recherche</a>
