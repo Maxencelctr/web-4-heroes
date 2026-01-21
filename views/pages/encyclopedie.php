@@ -1,3 +1,4 @@
+
 <div class="hero-banner">
     <h2>Répertoire des Héros et Vilains</h2>
     <p>Vous êtes protégé par Heroes SOS. La plateforme qui connecte citoyens et super-héros en cas de danger.</p>
@@ -19,8 +20,8 @@
             <?php foreach ($heroes as $hero): ?>
                 <?php
                     $initials = strtoupper(substr($hero['alias'], 0, 2));
-                    $photoFile = !empty($hero['photo_path']) ? $hero['photo_path'] : 'defaults.jpg';
-                    $profileImg = '/web-4-heros/public/uploads/profiles/' . $photoFile;
+                $photoFile = !empty($hero['photo_path']) ? $hero['photo_path'] : 'defaults.jpg';
+                $profileImg = '/web-4-heros/public/uploads/profiles/' . $photoFile;
                     $displayName = $hero['name'] ?? $hero['alias'];
                 ?>
                 <div class="card" data-name="<?= htmlspecialchars($displayName) ?>">

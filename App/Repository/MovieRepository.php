@@ -1,42 +1,21 @@
 <?php
 namespace App\Repository;
 
-use App\Core\Database;
-use mysqli;
+class MovieRepository {
+    private string $apiKey;
+    private string $baseUrl = "https://api.themoviedb.org/3";
 
-class MovieRepository
-{
-    private mysqli $conn;
-
-    public function __construct()
-    {
-        $this->conn = Database::getConnection();
+    public function __construct(string $apiKey) {
+        $this->apiKey = $apiKey;
     }
 
-    /**
-     * Enregistre un film
-     */
-    public function save(array $data): bool
-    {
-        $sql = "
-            INSERT INTO movie
-            (title, description, imbd_path, poster_path)
-            VALUES (?, ?, ?, ?)
-        ";
+    public function searchSuperheroMovies(): array {
+        // Endpoint pour rechercher des films
+        $url = "{$this->baseUrl}/search/movie?api_key={$this->apiKey}&query=superhero&language=fr-FR";
 
-        $stmt = $this->conn->prepare($sql);
-        if (!$stmt) {
-            return false;
-        }
+        $response = file_get_contents($url);
+        $data = json_decode($response, true); // Conversion JSON en tableau
 
-        $stmt->bind_param(
-            "ssss",                 // 4 strings = 4 colonnes
-            $data['title'],
-            $data['description'],
-            $data['imbd_path'],
-            $data['poster_path']
-        );
-
-        return $stmt->execute();
+        return $data['results'] ?? [];
     }
 }

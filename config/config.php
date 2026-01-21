@@ -6,4 +6,5 @@ return [
     'db_user' => 'root',
     'db_pass' => '',
     'db_port' => 3306,
+//    'tmdb_key' => 'VOTRE_CLE_API_V3_ICI',
 ];
