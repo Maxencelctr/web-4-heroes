@@ -47,6 +47,15 @@ class IncidentController
         $dateSql = str_replace('T', ' ', $_POST['date']);
         if (strlen($dateSql) === 16) $dateSql .= ':00';
 
+        // Vérifier que la date n'est pas dans le futur
+        if (strtotime($dateSql) > time()) {
+            return View::render('pages/incident', [
+                'title' => 'Déclaration d’un incident',
+                'form'  => $this->buildForm($typeOptions, $villainOptions)->create(),
+                'error' => 'La date de l’incident ne peut pas être dans le futur.'
+            ]);
+        }
+
         // Vilain optionnel → ID = 1 si non choisi
         $villainId = $_POST['villain_profile_id'] ?? null;
         $villainId = ($villainId === '' || $villainId === null) ? 1 : (int)$villainId;
@@ -75,7 +84,7 @@ class IncidentController
             return View::render('pages/incident', [
                 'title' => 'Déclaration d’un incident',
                 'form'  => $this->buildForm($typeOptions, $villainOptions)->create(),
-                'error' => 'Un incident a déjà été déclaré par un autre citoyen à ce lieu Mercie de Votre Participation.'
+                'error' => 'Un incident a déjà été déclaré par un autre citoyen à ce lieu. Merci de votre participation.'
             ]);
         }
 
