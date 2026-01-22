@@ -61,9 +61,7 @@ class InscriptionController
         $_POST['pwd'] = password_hash($_POST['pwd'], PASSWORD_DEFAULT);
 
         //  Valeurs par défaut imposées
-        $_POST['role_idrole'] = 3;                  // rôle user
-        $_POST['newsletter_subscribers_id'] = 1;    // newsletter par défaut
-        $_POST['pictureuser'] = null;               // optionnel
+
 
         $userRepo = new UserRepository();
         $ok = $userRepo->save($_POST);

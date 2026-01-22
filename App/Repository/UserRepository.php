@@ -16,6 +16,9 @@ class UserRepository
 
     public function save(array $data): bool
     {
+        $data['role_idrole'] = 3;                  // rôle user
+        $data['newsletter_subscribers_id'] = 1;    // newsletter par défaut
+        $data['pictureuser'] = null;
         $sql = "
             INSERT INTO users
             (email, pwd, lastname, firstname, gender, birthdate, phone, ville, pictureuser,
