@@ -3,25 +3,24 @@ namespace App\Controllers;
 
 use App\Core\View;
 use App\Repository\IncidentRepository;
+use App\Repository\InterventionRepository;
 
 class GestionIncidentController
 {
     private IncidentRepository $incidentRepository;
+    private InterventionRepository $interventionRepository; // <-- ajouté
 
     public function __construct()
     {
         $this->incidentRepository = new IncidentRepository();
+        $this->interventionRepository = new InterventionRepository(); // <-- ajouté
     }
 
     public function index(): string
     {
-        // Démarrer la session si nécessaire
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
+        if (session_status() === PHP_SESSION_NONE) session_start();
 
-        // Vérifier si l'utilisateur est connecté
-        if (!isset($_SESSION['user']) || !isset($_SESSION['user']['id'])) {
+        if (!isset($_SESSION['user']['id'])) {
             http_response_code(403);
             return View::render('pages/403', [
                 'title' => 'Accès refusé',
@@ -29,7 +28,6 @@ class GestionIncidentController
             ]);
         }
 
-        // Vérifier le rôle de l'utilisateur
         $roleId = (int)$_SESSION['user']['role_idrole'];
         if ($roleId !== 1) {
             http_response_code(403);
@@ -39,22 +37,62 @@ class GestionIncidentController
             ]);
         }
 
-        // Vérifier si un filtre de statut est présent dans l'URL
         $statusFilter = $_GET['status'] ?? null;
 
-        // Récupérer les incidents en fonction du filtre
-        if ($statusFilter) {
-            $incidents = $this->incidentRepository->getIncidentsByStatus($statusFilter);
-        } else {
-            $incidents = $this->incidentRepository->getAllIncidents();
-        }
+        $incidents = $statusFilter
+            ? $this->incidentRepository->getIncidentsByStatus($statusFilter)
+            : $this->incidentRepository->getAllIncidents();
 
-
-        // Afficher la vue avec les incidents et le filtre
         return View::render('pages/gestionincident', [
             'title' => 'Gestion des incidents',
             'incidents' => $incidents,
             'statusFilter' => $statusFilter,
         ]);
     }
+
+    public function takeIncident(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) session_start();
+
+        if (!isset($_SESSION['user']['id'])) {
+            http_response_code(403);
+            exit('Accès refusé');
+        }
+
+        $userId = (int)$_SESSION['user']['id'];
+        $incidentId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+
+        if ($incidentId <= 0) {
+            http_response_code(400);
+            exit('Incident invalide');
+        }
+
+        // Récupérer le profil héros correspondant à l'utilisateur connecté
+        $heroProfileRepo = new \App\Repository\HeroProfileRepository();
+        $heroProfile = $heroProfileRepo->findByUserId($userId);
+
+        if (!$heroProfile) {
+            http_response_code(400);
+            exit('Aucun profil héros trouvé pour cet utilisateur');
+        }
+
+        $heroProfileId = (int)$heroProfile['id'];
+
+        // Mettre à jour le statut de l'incident
+        $this->incidentRepository->updateStatus($incidentId, 'progress');
+
+        // Créer l'intervention
+        $this->interventionRepository->save([
+            'incident_id' => $incidentId,
+            'hero_profile_id' => $heroProfileId,
+            'status' => 'progress',
+            'date_open' => date('Y-m-d H:i:s'),
+            'date_close' => null,
+            'review_idreview' => 1 // correspond à la review vide
+        ]);
+
+        header("Location: /web-4-heros/gestionincident");
+        exit();
+    }
+
 }

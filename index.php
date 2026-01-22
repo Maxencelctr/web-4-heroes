@@ -20,7 +20,6 @@ use App\Controllers\MovieController;
 use App\Controllers\HeroesDashboardControllers;
 use App\Controllers\HerosInterventionControllers;
 
-
 $router = new Router();
 
 // Home
@@ -37,7 +36,7 @@ $router->get('/gestionincident', [GestionIncidentController::class, 'index']);
 $router->get('/movies', [MovieController::class, 'index']);
 $router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']);
 $router->get("/herointervention", [HerosInterventionControllers::class, 'index']);
-
+$router->get('/gestionincident/take', [GestionIncidentController::class, 'takeIncident']);
 
 // Incident GET + POST
 $router->get('/incident', [IncidentController::class, 'show']);

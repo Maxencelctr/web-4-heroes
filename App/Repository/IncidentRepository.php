@@ -259,5 +259,15 @@ class IncidentRepository
         return false; // aucun doublon
     }
 
+    public function updateStatus(int $incidentId, string $status): bool
+    {
+        $sql = "UPDATE incidents SET status = ? WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("si", $status, $incidentId);
+        return $stmt->execute();
+    }
 
 }
