@@ -16,6 +16,9 @@ class UserRepository
 
     public function save(array $data): bool
     {
+        $data['role_idrole'] = 3;                  // rôle user
+        $data['newsletter_subscribers_id'] = 1;    // newsletter par défaut
+        $data['pictureuser'] = null;
         $sql = "
             INSERT INTO users
             (email, pwd, lastname, firstname, gender, birthdate, phone, ville, pictureuser,
@@ -159,6 +162,53 @@ class UserRepository
     {
         $result = $this->conn->query("SELECT id, firstname, lastname FROM users ORDER BY firstname, lastname");
         return $result->fetch_all(MYSQLI_ASSOC);
+    }
+    public function saveResetToken(string $email, string $token): bool {
+        // Utilise mysqli (aligné avec App\Core\Database)
+        $sql = "UPDATE users 
+                SET reset_token = ?, 
+                    reset_expires_at = DATE_ADD(NOW(), INTERVAL 1 HOUR) 
+                WHERE email = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("ss", $token, $email);
+        return $stmt->execute();
+    }
+
+    public function getUserByToken(string $token) {
+        // On vérifie que le token existe ET qu'il n'est pas expiré
+        $sql = "SELECT * FROM users 
+                WHERE reset_token = ? 
+                  AND reset_expires_at > NOW() 
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return null;
+        }
+        $stmt->bind_param("s", $token);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        return $row ?: null;
+    }
+    public function updateUserPassword(int $userId, string $hashedPassword): bool {
+        // On met à jour le mot de passe ET on vide le token pour qu'il ne soit plus réutilisable
+        $sql = "UPDATE users SET 
+                    pwd = ?, 
+                    reset_token = NULL, 
+                    reset_expires_at = NULL 
+                WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("si", $hashedPassword, $userId);
+        return $stmt->execute();
     }
 
 }
