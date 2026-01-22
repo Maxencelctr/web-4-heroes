@@ -41,7 +41,7 @@ include 'config/config.php';
 
                 <!-- Logo centré sur PC -->
                 <a class="navbar-brand mx-auto d-none d-lg-block" href="/web-4-heros/">
-                    <img src="/web-4-heros/public/img/logo.png" alt="Heroes SOS" height="60">
+                    <img src="../public/img/logo.png" alt="Heroes SOS" height="60">
                 </a>
 
                 <!-- Menu droite -->
