@@ -4,6 +4,7 @@ namespace App\Controllers;
 use App\Core\View;
 use App\Repository\IncidentRepository;
 use App\Repository\InterventionRepository;
+use App\Repository\ReviewRepository;
 
 class GestionIncidentController
 {
