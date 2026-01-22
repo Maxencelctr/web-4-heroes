@@ -40,9 +40,9 @@ class HeroProfileRepository
 
         if ($result) {
             while ($row = $result->fetch_assoc()) {
-                // Si photo_path est vide, mettre la photo par défaut
-                if (empty($row['photo_path'])) {
-                    $row['photo_path'] = 'defaults.jpg';
+                // Si photo profil  est vide, mettre la photo par défaut
+                if (empty($row['pictureheros'])) {
+                    $row['pictureheros'] = 'defaults.jpg';
                 }
                 $heroes[] = $row;
             }
@@ -60,11 +60,11 @@ class HeroProfileRepository
     public function save(array $data): bool
     {
 
-        $photoPath = !empty($data['photo_path']) ? $data['photo_path'] : 'defaults.jpg';
+        $photoPath = !empty($data['pictureheros']) ? $data['pictureheros'] : 'defaults.jpg';
 
         $sql = "
             INSERT INTO hero_profile
-            (alias, description, photo_path, is_active, users_id, specialty, sector)
+            (alias, description, pictureheros, is_active, users_id, specialty, sector)
             VALUES (?, ?, ?, ?, ?, ?, ?)
         ";
 
