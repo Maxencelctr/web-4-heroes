@@ -19,7 +19,8 @@ class EncyclopedieController
     public function index(): string
     {
         $heroes = $this->heroRepository->getAllHeroes();
-        $villains = $this->villainRepository->findAll();
+        $villains = $this->villainRepository->getAllVillains();
+
 
         return View::render('pages/encyclopedie', [
             'title' => 'Encyclopédie',
