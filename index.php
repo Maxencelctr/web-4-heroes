@@ -19,6 +19,7 @@ use App\Controllers\IncidentActionController;
 use App\Controllers\MovieController;
 use App\Controllers\HeroesDashboardControllers;
 use App\Controllers\HerosInterventionControllers;
+use App\Controllers\ForgotPasswordController;
 
 
 $router = new Router();
@@ -58,6 +59,14 @@ $router->post('/inscription', [InscriptionController::class, 'submit']);
 $router->get('/login', [LoginController::class, 'show']);
 $router->post('/login', [LoginController::class, 'submit']);
 $router->post('/logout', [LoginController::class, 'logout']);
+
+// Formulaire de demande
+$router->get('/forgot-password', [ForgotPasswordController::class, 'request']);
+$router->post('/forgot-password', [ForgotPasswordController::class, 'sendEmail']);
+
+// Formulaire de changement (depuis le mail)
+$router->get('/reset-password', [ForgotPasswordController::class, 'resetForm']);
+$router->post('/reset-password', [ForgotPasswordController::class, 'updatePassword']);
 
 // Dispatch
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);

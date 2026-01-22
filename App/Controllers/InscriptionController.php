@@ -4,6 +4,7 @@ namespace App\Controllers;
 use App\Core\Form;
 use App\Core\View;
 use App\Repository\UserRepository;
+use App\Core\MailService;
 
 class InscriptionController
 {
@@ -25,6 +26,23 @@ class InscriptionController
      */
     public function submit(): string
     {
+        $userRepo = new UserRepository();
+
+        $existingUser = $userRepo->findByEmail($_POST['email']);
+
+        if ($existingUser) {
+            // Si l'utilisateur existe, on réaffiche le formulaire avec un message d'erreur
+            return View::render('pages/inscription', [
+                'title' => 'Inscription',
+                'form'  => $this->buildForm()->create(),
+                'error' => "Cette adresse email est déjà associée à un compte."
+            ]);
+        }
+
+
+        $_POST['pwd'] = password_hash($_POST['pwd'], PASSWORD_DEFAULT);
+        $ok = $userRepo->save($_POST);
+
         $required = [
             'email','pwd','lastname','firstname','gender',
             'birthdate','phone','ville','rue','pays',
@@ -50,6 +68,9 @@ class InscriptionController
         $userRepo = new UserRepository();
         $ok = $userRepo->save($_POST);
 
+        $userRepo = new UserRepository();
+        $ok = $userRepo->save($_POST);
+
         if (!$ok) {
             return View::render('pages/inscription', [
                 'title' => 'Inscription',
@@ -58,11 +79,26 @@ class InscriptionController
             ]);
         }
 
-        // Auto-connexion immédiate du nouvel utilisateur
-        // On récupère l'utilisateur juste créé via son email
+    // --- DEBUT DE L'AJOUT DU MAIL ---
+            $mail = new MailService();
+            $sujet = "Bienvenue chez les Héros !";
+            $contenu = "
+        <h1>Félicitations " . htmlspecialchars($_POST['firstname']) . " !</h1>
+        <p>Ton compte a été créé avec succès.</p>
+        <p>Tu peux désormais te connecter et signaler des incidents.</p>
+    ";
+
+
+        $mail->sendEmail($_POST['email'], $sujet, $contenu);
+
+
+
+        $createdUser = $userRepo->findByEmail($_POST['email']);
+
+
         $createdUser = $userRepo->findByEmail($_POST['email']);
         if ($createdUser) {
-            // Sécurise la session et pose les mêmes clés que le LoginController
+
             if (function_exists('session_regenerate_id')) {
                 @session_regenerate_id(true);
             }
@@ -71,10 +107,12 @@ class InscriptionController
             $_SESSION['user_email'] = $createdUser['email'];
         }
 
-        // Redirection après succès: aller vers la page citoyens
+
         header('Location: /web-4-heros/citoyens');
         exit;
+
     }
+
 
     /**
      * Construction du formulaire Bootstrap
