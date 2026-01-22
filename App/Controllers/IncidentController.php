@@ -124,7 +124,7 @@ class IncidentController
         foreach ($types as $t) $typeOptions[$t['idtype']] = $t['typecol'];
 
         $villainRepo = new VillainProfileRepository();
-        $villains = $villainRepo->findAll();
+        $villains = $villainRepo->getAllVillains(); 
 
         $villainOptions = ['' => '-- Aucun vilain --'];
         foreach ($villains as $v) $villainOptions[$v['id']] = $v['alias'];
