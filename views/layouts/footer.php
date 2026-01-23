@@ -6,7 +6,7 @@
 
             <!-- Logo -->
             <div class="col-12 col-md-2 text-center text-md-start">
-                <img src="/web-4-heros/public/img/logo.png" alt="Heroes SOS" class="img-fluid mb-3 mb-md-0">
+                <img src="../public/img/logo.png" alt="Heroes SOS" class="img-fluid mb-3 mb-md-0">
             </div>
 
             <!-- Outils -->
