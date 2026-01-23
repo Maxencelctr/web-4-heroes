@@ -14,7 +14,9 @@ class IncidentController
     ======================= */
     public function show(): string
     {
-        $this->requireLogin();
+        //$tt = $this->requireLogin();
+
+        var_dump($this->requireLogin());
 
         [$typeOptions, $villainOptions] = $this->loadOptions();
 
@@ -106,7 +108,10 @@ class IncidentController
     ======================= */
     private function requireLogin(): void
     {
+        echo "ici";
+
         if (empty($_SESSION['user']) || empty($_SESSION['user']['id'])) {
+            echo "condition";
             header('Location: /web-4-heros/login');
             exit;
         }
@@ -124,7 +129,7 @@ class IncidentController
         foreach ($types as $t) $typeOptions[$t['idtype']] = $t['typecol'];
 
         $villainRepo = new VillainProfileRepository();
-        $villains = $villainRepo->getAllVillains(); 
+        $villains = $villainRepo->getAllVillains();
 
         $villainOptions = ['' => '-- Aucun vilain --'];
         foreach ($villains as $v) $villainOptions[$v['id']] = $v['alias'];

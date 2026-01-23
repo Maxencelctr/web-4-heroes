@@ -1,10 +1,9 @@
 <?php
-
 return [
-    'db_host' => 'localhost',
-    'db_name' => 'web4heroes',
+    'db_host' => 'mysql',
     'db_user' => 'root',
     'db_pass' => '',
+    'db_name' => 'web4heroes',
     'db_port' => 3306,
     // Clés TMDB
     // Ancienne clé conservée pour compatibilité éventuelle

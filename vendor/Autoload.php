@@ -1,5 +1,4 @@
-﻿<?php
-
+<?php
 spl_autoload_register(function (string $class) {
 
     // Ne charger que les classes App\

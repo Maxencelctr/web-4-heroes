@@ -2,12 +2,18 @@
 namespace App\Controllers;
 
 use App\Core\View;
- 
-class HomeController {
-    public function index(): string {
-        // Page d'accueil simple
+use App\Repository\HeroProfileRepository;
+
+class HomeController
+{
+    public function index(): string
+    {
+        $heroRepository = new HeroProfileRepository();
+        $heroes = $heroRepository->getAllHeroes();
+
         return View::render('pages/home', [
-            'title' => 'Accueil'
+            'title'  => 'Accueil',
+            'heroes' => $heroes
         ]);
     }
 }
