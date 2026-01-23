@@ -270,4 +270,43 @@ class IncidentRepository
         return $stmt->execute();
     }
 
+    public function getInterventionsByHero(int $heroId): array
+    {
+        $sql = "
+        SELECT
+            iv.id AS intervention_id,
+            iv.status AS intervention_status,
+            iv.date_open,
+            iv.date_close,
+            i.description AS incident_description,
+            i.date AS incident_date,
+            i.priority,
+            i.status AS incident_status,
+            i.pays,
+            i.city,
+            i.rue,
+            i.numrue,
+            t.typecol AS type_name,
+            CONCAT(u.firstname, ' ', u.lastname) AS user_name,
+            v.alias AS villain_name
+        FROM interventions iv
+        JOIN incidents i ON iv.incident_id = i.id
+        LEFT JOIN type t ON i.type_idtype = t.idtype
+        LEFT JOIN users u ON iv.user_id = u.id
+        LEFT JOIN villain_profile v ON iv.villain_id = v.id
+        WHERE iv.hero_id = ?
+        ORDER BY iv.date_open DESC
+    ";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return [];
+
+        $stmt->bind_param("i", $heroId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        return $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+    }
+
+
 }
