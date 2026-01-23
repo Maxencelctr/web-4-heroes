@@ -6,13 +6,13 @@
 
             <!-- Logo -->
             <div class="col-12 col-md-2 text-center text-md-start">
-                <img src="/web-4-heros/public/img/logo.png" alt="Heroes SOS" class="img-fluid mb-3 mb-md-0">
+                <img src="../public/img/logo.png" alt="Heroes SOS" class="img-fluid mb-3 mb-md-0">
             </div>
 
             <!-- Outils -->
             <div class="col-6 col-md-2">
                 <h6 class="fw-bold">OUTILS</h6>
-                <a href="#" class="d-block text-decoration-none mb-1">Bibliothèque de films</a>
+                <a href="/web-4-heros/movies" class="d-block text-decoration-none mb-1">Bibliothèque de films</a>
                 <a href="#" class="d-block text-decoration-none mb-1">Déclaration d'incidents</a>
                 <a href="#" class="d-block text-decoration-none">Liste des super-vilains</a>
             </div>

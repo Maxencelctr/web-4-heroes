@@ -66,8 +66,6 @@ class InscriptionController
         $userRepo = new UserRepository();
         $ok = $userRepo->save($_POST);
 
-        $userRepo = new UserRepository();
-        $ok = $userRepo->save($_POST);
 
         if (!$ok) {
             return View::render('pages/inscription', [

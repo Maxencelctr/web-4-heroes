@@ -71,5 +71,9 @@ $router->post('/forgot-password', [ForgotPasswordController::class, 'sendEmail']
 $router->get('/reset-password', [ForgotPasswordController::class, 'resetForm']);
 $router->post('/reset-password', [ForgotPasswordController::class, 'updatePassword']);
 
+
+$router->get('/api/movies', [MovieController::class, 'json']);
+
+
 // Dispatch
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
