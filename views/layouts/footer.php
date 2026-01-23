@@ -12,7 +12,7 @@
             <!-- Outils -->
             <div class="col-6 col-md-2">
                 <h6 class="fw-bold">OUTILS</h6>
-                <a href="#" class="d-block text-decoration-none mb-1">Bibliothèque de films</a>
+                <a href="/web-4-heros/movies" class="d-block text-decoration-none mb-1">Bibliothèque de films</a>
                 <a href="#" class="d-block text-decoration-none mb-1">Déclaration d'incidents</a>
                 <a href="#" class="d-block text-decoration-none">Liste des super-vilains</a>
             </div>
