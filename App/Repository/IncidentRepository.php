@@ -94,40 +94,34 @@ class IncidentRepository
      */
     public function save(array $data): bool
     {
-        $sql = "
-            INSERT INTO incidents
-            (
-                description, date, priority, status, success,
-                pays, city, rue, numrue,
-                type_idtype, users_id, villain_profile_id
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ";
+        $status = $this->normalizeStatus($data['status'] ?? 'open');
 
-        $stmt = $this->conn->prepare($sql);
+        $stmt = $this->conn->prepare("
+        INSERT INTO incidents
+        (description, date, priority, status, pays, city, rue, numrue, type_idtype, users_id, villain_profile_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ");
+
         if (!$stmt) {
+            error_log("Erreur préparation SQL : " . $this->conn->error);
             return false;
         }
 
         $villainId = $data['villain_profile_id'] ?? null;
-        if ($villainId === '' || $villainId === 0) {
-            $villainId = null;
-        }
 
         $stmt->bind_param(
-            "ssssssssiiii",
-            $data['description'],     // s
-            $data['date'],            // s (DATETIME)
-            $data['priority'],        // s (VARCHAR recommandé)
-            $data['status'],          // s (ENUM)
-            $data['success'],         // s (ENUM)
-            $data['pays'],            // s
-            $data['city'],            // s
-            $data['rue'],             // s
-            $data['numrue'],          // i
-            $data['type_idtype'],     // i
-            $data['users_id'],        // i
-            $villainId                // i (nullable)
+            "sssssssiiii",
+            $data['description'],
+            $data['date'],
+            $data['priority'],
+            $status,
+            $data['pays'],
+            $data['city'],
+            $data['rue'],
+            $data['numrue'],
+            $data['type_idtype'],
+            $data['users_id'],
+            $villainId
         );
 
         return $stmt->execute();
@@ -306,6 +300,17 @@ class IncidentRepository
         $result = $stmt->get_result();
 
         return $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+    }
+    private function normalizeStatus(string $status): string
+    {
+        $status = strtolower(trim($status)); // minuscule + trim espaces
+        $allowed = ['open', 'progress', 'close'];
+
+        if (!in_array($status, $allowed, true)) {
+            $status = 'open'; // valeur par défaut
+        }
+
+        return $status;
     }
 
 

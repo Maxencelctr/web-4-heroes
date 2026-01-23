@@ -15,60 +15,58 @@ class HerosInterventionControllers
 
     public function index(): string
     {
-        // Session
+        // Démarrer la session si nécessaire
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
-        // Authentification
-        if (!isset($_SESSION['user']['id'])) {
+        // Vérification de l'authentification
+        if (empty($_SESSION['user']['id'])) {
             http_response_code(403);
             return View::render('pages/403', [
-                'title' => 'Accès refusé',
+                'title'   => 'Accès refusé',
                 'message' => 'Vous devez être connecté.'
             ]);
         }
 
-        // Autorisation (roles 1 & 2)
-        $roleId = (int) $_SESSION['user']['role_idrole'];
-        if (!in_array($roleId, [2], true)) {
+        // Vérification du rôle (1 et 2 = héros autorisés)
+        $roleId = (int) ($_SESSION['user']['role_idrole'] ?? 0);
+        if (!in_array($roleId, [1, 2], true)) {
             http_response_code(403);
             return View::render('pages/403', [
-                'title' => 'Accès refusé',
-                'message' => 'Seul hero peut accéder à cette page.'
+                'title'   => 'Accès refusé',
+                'message' => 'Seul un héros peut accéder à cette page.'
             ]);
         }
 
-        //  Filtres
-        $statusFilter   = $_GET['status']   ?? 'open';
+        // Filtres GET
+        $statusFilter   = $_GET['status'] ?? 'open';
         $priorityFilter = $_GET['priority'] ?? null;
 
-        //  Récupération des incidents
+        // Récupérer les incidents par statut
         $incidents = $this->incidentRepository->getIncidentsByStatus($statusFilter);
 
-        //  Filtre par priorité
+        // Filtrage par priorité si défini
         if (!empty($priorityFilter)) {
-            $incidents = array_filter($incidents, function ($incident) use ($priorityFilter) {
-                return isset($incident['priority']) && $incident['priority'] === $priorityFilter;
-            });
+            $incidents = array_filter($incidents, fn($incident) => ($incident['priority'] ?? '') === $priorityFilter);
         }
 
-
-        //Priorité aux incidents d’aujourd’hui
+        // Priorité aux incidents d’aujourd’hui
         $today = date('Y-m-d');
-
         usort($incidents, function ($a, $b) use ($today) {
-            $aToday = str_starts_with($a['date'], $today);
-            $bToday = str_starts_with($b['date'], $today);
+            $aToday = str_starts_with($a['date'] ?? '', $today);
+            $bToday = str_starts_with($b['date'] ?? '', $today);
 
             if ($aToday === $bToday) {
-                return strcmp($b['date'], $a['date']); // plus récent d'abord
+                // Plus récent d'abord
+                return strcmp($b['date'] ?? '', $a['date'] ?? '');
             }
 
+            // Les incidents d’aujourd’hui avant les autres
             return $aToday ? -1 : 1;
         });
 
-        // Vue
+        // Rendu de la vue
         return View::render('pages/herointervention', [
             'title'          => 'Demande d\'intervention',
             'incidents'      => $incidents,

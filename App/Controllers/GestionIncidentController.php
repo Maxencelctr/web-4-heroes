@@ -4,17 +4,17 @@ namespace App\Controllers;
 use App\Core\View;
 use App\Repository\IncidentRepository;
 use App\Repository\InterventionRepository;
-use App\Repository\ReviewRepository;
+use App\Repository\HeroProfileRepository;
 
 class GestionIncidentController
 {
     private IncidentRepository $incidentRepository;
-    private InterventionRepository $interventionRepository; // <-- ajouté
+    private InterventionRepository $interventionRepository;
 
     public function __construct()
     {
         $this->incidentRepository = new IncidentRepository();
-        $this->interventionRepository = new InterventionRepository(); // <-- ajouté
+        $this->interventionRepository = new InterventionRepository();
     }
 
     public function index(): string
@@ -25,7 +25,7 @@ class GestionIncidentController
             http_response_code(403);
             return View::render('pages/403', [
                 'title' => 'Accès refusé',
-                'message' => 'Vous devez être connecté pour accéder à cette page.'
+                'message' => 'Vous devez être connecté.'
             ]);
         }
 
@@ -34,7 +34,7 @@ class GestionIncidentController
             http_response_code(403);
             return View::render('pages/403', [
                 'title' => 'Accès refusé',
-                'message' => 'Seul l\'admin peut accéder à cette page.'
+                'message' => 'Accès réservé à l’admin.'
             ]);
         }
 
@@ -68,28 +68,34 @@ class GestionIncidentController
             exit('Incident invalide');
         }
 
-        // Récupérer le profil héros correspondant à l'utilisateur connecté
-        $heroProfileRepo = new \App\Repository\HeroProfileRepository();
+        //  Vérifier si l'incident est déjà pris
+        if ($this->interventionRepository->existsForIncident($incidentId)) {
+            header("Location: /web-4-heros/gestionincident?error=already_taken");
+            exit();
+        }
+
+        //  Récupérer le profil héros
+        $heroProfileRepo = new HeroProfileRepository();
         $heroProfile = $heroProfileRepo->findByUserId($userId);
 
         if (!$heroProfile) {
             http_response_code(400);
-            exit('Aucun profil héros trouvé pour cet utilisateur');
+            exit('Aucun profil héros trouvé');
         }
 
         $heroProfileId = (int)$heroProfile['id'];
 
-        // Mettre à jour le statut de l'incident
+        //  Mettre l'incident en cours ( progress, PAS process)
         $this->incidentRepository->updateStatus($incidentId, 'progress');
 
-        // Créer l'intervention
+        //  Créer l'intervention
         $this->interventionRepository->save([
             'incident_id' => $incidentId,
             'hero_profile_id' => $heroProfileId,
-            'status' => 'progress',
+            'status' => 'progress',   //  valeur valide BDD
             'date_open' => date('Y-m-d H:i:s'),
             'date_close' => null,
-            'review_idreview' => 1 // correspond à la review vide
+            'review_idreview' => null //  pas de FK cassée
         ]);
 
         header("Location: /web-4-heros/gestionincident");
