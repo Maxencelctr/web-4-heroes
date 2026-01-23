@@ -32,12 +32,13 @@ class HeroProfilIncidentControllers
             ]);
         }
 
-        // Vérifier le rôle héros (role_idrole = 2)
-        if ((int)$_SESSION['user']['role_idrole'] !== 2) {
+        // Autorisation (roles 1 & 2)
+        $roleId = (int) $_SESSION['user']['role_idrole'];
+        if (!in_array($roleId, [1,2], true)) {
             http_response_code(403);
             return View::render('pages/403', [
                 'title' => 'Accès refusé',
-                'message' => 'Seul un héros peut accéder à cette page.'
+                'message' => 'Seul hero peut accéder à cette page.'
             ]);
         }
 

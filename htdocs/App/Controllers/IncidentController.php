@@ -108,14 +108,12 @@ class IncidentController
     ======================= */
     private function requireLogin(): void
     {
-        echo "ici";
-
         if (empty($_SESSION['user']) || empty($_SESSION['user']['id'])) {
-            echo "condition";
             header('Location: /web-4-heros/login');
             exit;
         }
     }
+
 
     /* =======================
        OPTIONS FORMULAIRE
