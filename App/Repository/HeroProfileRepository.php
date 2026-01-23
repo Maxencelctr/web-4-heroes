@@ -21,7 +21,7 @@ class HeroProfileRepository
     public function getAllHeroes(): array
     {
         $sql = "
-            SELECT 
+            SELECT
                 id,
                 alias,
                 description,
@@ -75,15 +75,31 @@ class HeroProfileRepository
 
         $stmt->bind_param(
             "sssiiss",
-            $data['alias'],        
-            $data['description'],  
-            $photoPath,            
-            $data['is_active'],   
-            $data['users_id'],     
-            $data['specialty'],    
-            $data['sector']      
+            $data['alias'],
+            $data['description'],
+            $photoPath,
+            $data['is_active'],
+            $data['users_id'],
+            $data['specialty'],
+            $data['sector']
         );
 
         return $stmt->execute();
     }
+    public function findByUserId(int $userId): ?array
+    {
+        $sql = "SELECT * FROM hero_profile WHERE users_id = ? LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return null;
+        }
+
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        return $result ? $result->fetch_assoc() : null;
+    }
+
 }

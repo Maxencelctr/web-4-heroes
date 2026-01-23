@@ -14,7 +14,7 @@ $villainRepo = new VillainProfileRepository();
 // Récupérer les options
 $types    = $typeRepo->findAll();
 $users    = $userRepo->findAll();
-$villains = $villainRepo->findAll();
+$villains = $villainRepo->getAllVillains();
 
 // Préparer array id => nom
 $typeOptions = array_column($types, 'typecol', 'idtype');

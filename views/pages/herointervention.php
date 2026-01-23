@@ -29,7 +29,8 @@
                 Utilisateur : <?= htmlspecialchars($incident['user_name']) ?><br>
                 Vilain : <?= htmlspecialchars($incident['villain_name'] ?? 'Aucun') ?><br>
 
-                <a href="#">Prendre l'incident</a>
+                <a href="/web-4-heros/gestionincident/take?id=<?= $incident['id'] ?>">Prendre l'incident</a>
+
             </li>
             <hr>
         <?php endforeach; ?>

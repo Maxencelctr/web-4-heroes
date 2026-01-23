@@ -19,10 +19,10 @@ class InterventionRepository
     public function save(array $data): bool
     {
         $sql = "
-            INSERT INTO intervention
-            (incident_id, hero_profile_id, status, date_open, date_close, review)
-            VALUES (?, ?, ?, ?, ?, ?)
-        ";
+        INSERT INTO intervention
+        (incidents_id, hero_profile_id, status, date_open, date_close, review_idreview)
+        VALUES (?, ?, ?, ?, ?, ?)
+    ";
 
         $stmt = $this->conn->prepare($sql);
 
@@ -30,16 +30,21 @@ class InterventionRepository
             return false;
         }
 
+        // Utiliser review_idreview = 1 si aucune review n'est fournie
+        $reviewId = $data['review_idreview'] ?? 1;
+
         $stmt->bind_param(
-            "iissss",                 // 2 INT + 4 STRING
-            $data['incident_id'],     // INT (FK)
-            $data['hero_profile_id'], // INT (FK)
-            $data['status'],          // STRING
-            $data['date_open'],       // STRING (date)
-            $data['date_close'],      // STRING (date ou null)
-            $data['review']           // STRING (text)
+            "iisssi",
+            $data['incident_id'],      // correspond à incidents_id
+            $data['hero_profile_id'],  // id du héros
+            $data['status'],           // progress
+            $data['date_open'],        // date de début
+            $data['date_close'],       // null pour l'instant
+            $reviewId                  // review_idreview = 1
         );
 
         return $stmt->execute();
     }
+
+
 }
