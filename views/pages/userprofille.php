@@ -19,6 +19,12 @@
 
     <a href="/web-4-heros/myaccount">changer info</a>
 
+    <a href="/web-4-heros/userhistory">Historique insident</a>
+
+    <form action="/web-4-heros/logout" method="POST">
+        <button type="submit" class="btn btn-danger">Déconnexion</button>
+    </form>
+
     <?php
     $id = $user->getId();
     ?>

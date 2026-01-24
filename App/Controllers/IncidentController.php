@@ -12,7 +12,7 @@ class IncidentController
     /* =======================
        PAGE FORMULAIRE
     ======================= */
-    public function show(): string
+    public function nonaffiche(): string
     {
 
         [$typeOptions, $villainOptions] = $this->loadOptions();
@@ -26,7 +26,7 @@ class IncidentController
     /* =======================
        SOUMISSION FORMULAIRE
     ======================= */
-    public function submit(): string
+    public function donne(): string
     {
         $this->requireLogin();
         $userId = (int)$_SESSION['user']['id'];
