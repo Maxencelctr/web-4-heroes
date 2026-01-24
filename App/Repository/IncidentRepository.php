@@ -312,6 +312,28 @@ class IncidentRepository
 
         return $status;
     }
+    /**
+     * Récupère les incidents d'un utilisateur spécifique
+     */
+    public function getIncidentsByUserId(int $userId): array
+    {
+        $sql = "SELECT i.description, i.date, i.priority, i.status,
+                       i.city, i.pays, i.rue, i.numrue,
+                       t.name AS type_name,
+                       v.name AS villain_name
+                FROM incidents i
+                LEFT JOIN types t ON i.type_id = t.id
+                LEFT JOIN villains v ON i.villain_id = v.id
+                WHERE i.user_id = ?
+                ORDER BY i.date DESC";
 
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return [];
 
+        $stmt->bind_param('i', $userId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        return $result->fetch_all(MYSQLI_ASSOC) ?: [];
+    }
 }

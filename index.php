@@ -22,6 +22,7 @@ use App\Controllers\HerosInterventionControllers;
 use App\Controllers\HeroProfilIncidentControllers;
 use App\Controllers\ForgotPasswordController;
 use App\Controllers\UserProfilleControlleurs;
+use App\Controllers\UserHistoryControllers;
 
 $router = new Router();
 
@@ -40,14 +41,15 @@ $router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']); 
 $router->get("/herointervention", [HerosInterventionControllers::class, 'index']);
 $router->get('/heroprofilincident', [HeroProfilIncidentControllers::class, 'index']);
 $router->get('/mon-espace', [UserProfilleControlleurs::class, 'svp']);
+$router->get('/userhistory', [UserHistoryControllers::class, 'svn']);
 
 //Incident Gestion
 $router->get('/gestionincident', [GestionIncidentController::class, 'index']);
 $router->get('/gestionincident/take', [GestionIncidentController::class, 'takeIncident']);
 
 // Incident GET + POST
-$router->get('/incident', [IncidentController::class, 'show']);
-$router->post('/incident', [IncidentController::class, 'submit']);
+$router->get('/incident', [IncidentController::class, 'nonaffiche']);
+$router->post('/incident', [IncidentController::class, 'donne']);
 
 // Edit incident
 $router->get('/incident-action/edit', [IncidentActionController::class, 'edit']);
