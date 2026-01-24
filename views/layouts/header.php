@@ -29,10 +29,10 @@ include 'config/config.php';
                 <!-- Menu gauche -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-center text-lg-start">
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/heroesdashboard">Accueil</a>
+                        <a class="nav-link" href="/web-4-heros/">Accueil</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/Daschboard">Recherche</a>
+                        <a class="nav-link" href="#">Recherche</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/web-4-heros/incident">Déclarer Incident</a>
@@ -50,7 +50,7 @@ include 'config/config.php';
                         <a class="nav-link" href="/web-4-heros/encyclopedie">Comment ça marche ?</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/myaccount">Mon espace</a>
+                        <a class="nav-link" href="/web-4-heros/mon-espace">Mon espace</a>
                     </li>
                 </ul>
 

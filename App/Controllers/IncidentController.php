@@ -14,9 +14,6 @@ class IncidentController
     ======================= */
     public function show(): string
     {
-        //$tt = $this->requireLogin();
-
-        var_dump($this->requireLogin());
 
         [$typeOptions, $villainOptions] = $this->loadOptions();
 

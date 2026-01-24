@@ -21,6 +21,7 @@ use App\Controllers\HeroesDashboardControllers;
 use App\Controllers\HerosInterventionControllers;
 use App\Controllers\HeroProfilIncidentControllers;
 use App\Controllers\ForgotPasswordController;
+use App\Controllers\UserProfilleControlleurs;
 
 $router = new Router();
 
@@ -35,9 +36,10 @@ $router->post('/my-account', [MyAccountController::class, 'index']);
 $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 $router->get('/encyclopedie', [EncyclopedieController::class, 'index']);
 $router->get('/movies', [MovieController::class, 'index']);
-$router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']);
+$router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']); //
 $router->get("/herointervention", [HerosInterventionControllers::class, 'index']);
 $router->get('/heroprofilincident', [HeroProfilIncidentControllers::class, 'index']);
+$router->get('/mon-espace', [UserProfilleControlleurs::class, 'svp']);
 
 //Incident Gestion
 $router->get('/gestionincident', [GestionIncidentController::class, 'index']);
