@@ -35,13 +35,14 @@ class ReviewRepository
 
         return $stmt->insert_id;
     }
-
+    
     /**
      * Récupère un review par son ID
      */
     public function findById(int $id): ?array
     {
-        $sql = "SELECT * FROM review WHERE id = ?";
+        // Changer 'id' par 'idreview'
+        $sql = "SELECT * FROM review WHERE idreview = ?";
         $stmt = $this->conn->prepare($sql);
         if (!$stmt) return null;
 
@@ -51,4 +52,5 @@ class ReviewRepository
         $result = $stmt->get_result();
         return $result->fetch_assoc() ?: null;
     }
+
 }
