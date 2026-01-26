@@ -137,6 +137,11 @@ class IncidentController
     ======================= */
     private function buildForm(array $typeOptions, array $villainOptions): Form
     {
+        if (!isset($_SESSION['user'])) {
+            header('Location: /web-4-heros/login');
+            exit;
+        }
+
         $form = new Form();
         $ri = $_POST;
 

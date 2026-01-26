@@ -10,30 +10,45 @@ class ReviewRepository
 
     public function __construct()
     {
+        // Connexion à la base de données via Database
         $this->conn = Database::getConnection();
     }
 
     /**
-     * Enregistre une note de review
+     * Crée un review et retourne l'ID
      */
-    public function save(int $reviewNote): bool
+    public function create(string $reviewNote): int
     {
-        $sql = "
-            INSERT INTO review (reviewnote)
-            VALUES (?)
-        ";
+        // On n'insère que la colonne reviewnote
+        $sql = "INSERT INTO review (reviewnote) VALUES (?)";
 
         $stmt = $this->conn->prepare($sql);
-
         if (!$stmt) {
-            return false;
+            throw new \Exception("Erreur préparation SQL : " . $this->conn->error);
         }
 
-        $stmt->bind_param(
-            "i",          // i = integer
-            $reviewNote
-        );
+        // Lier le paramètre
+        $stmt->bind_param("s", $reviewNote);
 
-        return $stmt->execute();
+        // Exécuter et retourner l'ID inséré
+        $stmt->execute();
+
+        return $stmt->insert_id;
+    }
+
+    /**
+     * Récupère un review par son ID
+     */
+    public function findById(int $id): ?array
+    {
+        $sql = "SELECT * FROM review WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
     }
 }
