@@ -165,9 +165,9 @@ class UserRepository
     }
     public function saveResetToken(string $email, string $token): bool {
         // Utilise mysqli (aligné avec App\Core\Database)
-        $sql = "UPDATE users 
-                SET reset_token = ?, 
-                    reset_expires_at = DATE_ADD(NOW(), INTERVAL 1 HOUR) 
+        $sql = "UPDATE users
+                SET reset_token = ?,
+                    reset_expires_at = DATE_ADD(NOW(), INTERVAL 1 HOUR)
                 WHERE email = ?";
 
         $stmt = $this->conn->prepare($sql);
@@ -180,9 +180,9 @@ class UserRepository
 
     public function getUserByToken(string $token) {
         // On vérifie que le token existe ET qu'il n'est pas expiré
-        $sql = "SELECT * FROM users 
-                WHERE reset_token = ? 
-                  AND reset_expires_at > NOW() 
+        $sql = "SELECT * FROM users
+                WHERE reset_token = ?
+                  AND reset_expires_at > NOW()
                 LIMIT 1";
 
         $stmt = $this->conn->prepare($sql);
@@ -197,10 +197,10 @@ class UserRepository
     }
     public function updateUserPassword(int $userId, string $hashedPassword): bool {
         // On met à jour le mot de passe ET on vide le token pour qu'il ne soit plus réutilisable
-        $sql = "UPDATE users SET 
-                    pwd = ?, 
-                    reset_token = NULL, 
-                    reset_expires_at = NULL 
+        $sql = "UPDATE users SET
+                    pwd = ?,
+                    reset_token = NULL,
+                    reset_expires_at = NULL
                 WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
@@ -209,6 +209,20 @@ class UserRepository
         }
         $stmt->bind_param("si", $hashedPassword, $userId);
         return $stmt->execute();
+    }
+    public function getUserById(int $id): ?array
+    {
+        $sql = "SELECT id, email, firstname, lastname FROM users WHERE id = ? LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+
+        return $user ?: null;
     }
 
 }
