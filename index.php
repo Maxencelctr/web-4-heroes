@@ -24,6 +24,7 @@ use App\Controllers\ForgotPasswordController;
 use App\Controllers\UserProfilleControlleurs;
 use App\Controllers\UserHistoryControllers;
 use App\Controllers\ReviewControllers;
+use App\Controllers\HeroHistoryControllers;
 
 $router = new Router();
 
@@ -43,6 +44,7 @@ $router->get("/herointervention", [HerosInterventionControllers::class, 'index']
 $router->get('/heroprofilincident', [HeroProfilIncidentControllers::class, 'index']);
 $router->get('/mon-espace', [UserProfilleControlleurs::class, 'svp']);
 $router->get('/userhistory', [UserHistoryControllers::class, 'svn']);
+$router->get('/herohistory', [HeroHistoryControllers::class, 'history']);
 
 
 // review and close

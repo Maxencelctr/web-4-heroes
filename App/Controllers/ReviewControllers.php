@@ -36,6 +36,15 @@ class ReviewControllers
             ]);
         }
 
+        $roleId = (int) $_SESSION['user']['role_idrole'];
+        if (!in_array($roleId, [1,2], true)) {
+            http_response_code(403);
+            return View::render('pages/403', [
+                'title' => 'Accès refusé',
+                'message' => 'Seul hero peut accéder à cette page.'
+            ]);
+        }
+
         // Récupérer l'ID de l'intervention via GET
         $interventionId = (int)($_GET['id'] ?? 0);
         if (!$interventionId) {
