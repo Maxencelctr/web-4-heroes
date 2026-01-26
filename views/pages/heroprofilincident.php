@@ -1,7 +1,12 @@
 ﻿<h1><?= htmlspecialchars($title) ?></h1>
 
-<?php if (empty($interventions)): ?>
-    <p>Aucune intervention trouvée.</p>
+<?php
+// Filtrer uniquement les interventions dont l'incident est "progress"
+$filteredInterventions = array_filter($interventions, fn($iv) => ($iv['incident_status'] ?? '') === 'progress');
+?>
+
+<?php if (empty($filteredInterventions)): ?>
+    <p>Aucune intervention en cours.</p>
 <?php else: ?>
     <table>
         <thead>
@@ -16,7 +21,7 @@
         </tr>
         </thead>
         <tbody>
-        <?php foreach ($interventions as $iv): ?>
+        <?php foreach ($filteredInterventions as $iv): ?>
             <tr>
                 <td>
                     <?= htmlspecialchars($iv['incident_description'] ?? '-') ?>
@@ -36,7 +41,7 @@
                 <td><?= htmlspecialchars($iv['date_open'] ?? '-') ?></td>
                 <td><?= htmlspecialchars($iv['date_close'] ?? '-') ?></td>
                 <td>
-                    <a href="/intervention/close?id=<?= (int)$iv['intervention_id'] ?>">Review & Close</a>
+                    <a href="/web-4-heros/review?id=<?= (int)$iv['intervention_id'] ?>">Review & Close</a>
                 </td>
 
             </tr>

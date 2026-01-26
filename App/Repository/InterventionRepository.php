@@ -106,4 +106,48 @@ class InterventionRepository
         return $stmt->num_rows > 0;
     }
 
+    public function findById(int $id): ?array
+    {
+        $sql = "SELECT * FROM intervention WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
+    }
+
+
+    public function update(int $id, array $data): bool
+    {
+        $sql = "UPDATE intervention
+            SET status = ?, date_close = ?, review_idreview = ?
+            WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            error_log("Erreur préparation SQL update intervention : " . $this->conn->error);
+            return false;
+        }
+
+        $stmt->bind_param(
+            "ssii",
+            $data['status'],
+            $data['date_close'],
+            $data['review_idreview'],
+            $id
+        );
+
+        $success = $stmt->execute();
+        if (!$success) {
+            error_log("Erreur execution update intervention : " . $stmt->error);
+        }
+
+        return $success;
+    }
+
+
+
 }
