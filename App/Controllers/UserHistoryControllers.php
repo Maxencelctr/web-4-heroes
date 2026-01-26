@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Controllers;
 
 use App\Repository\UserRepository;
@@ -19,26 +18,18 @@ class UserHistoryControllers
 
     public function svn(): void
     {
-
-        $userId = $_SESSION['user_id'] ?? null;
-
-        if (!$userId) {
-            header('Location: /login');
+        // La session doit déjà être démarrée
+        if (!isset($_SESSION['user'])) {
+            header('Location: /web-4-heros/login');
             exit;
         }
 
-        // Récupérer l'objet User
-        $user = $this->userRepository->findById($userId);
-        if (!$user) {
-            die('Utilisateur introuvable.');
-        }
+        $userId = (int) $_SESSION['user']['id'];
 
-        // Récupérer les incidents de l'utilisateur
+        // Récupérer les incidents de l'utilisateur connecté
         $incidents = $this->incidentRepository->getIncidentsByUserId($userId);
 
-        // Rendu de la vue via App\Core\View
-        View::render('pages/userhistory', [
-            'user' => $user,
+        echo View::render('pages/userhistory', [
             'incidents' => $incidents
         ]);
     }

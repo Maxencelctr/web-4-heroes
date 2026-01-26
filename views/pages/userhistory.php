@@ -1,27 +1,37 @@
-﻿<?php
-/** @var \App\Core\User $user */
-/** @var array $incidents */
-?>
+﻿<h1>Historique de vos incidents</h1>
 
-<h1>Historique des incidents de <?= htmlspecialchars($user->getFirstname()) ?></h1>
-
-<?php if (empty($incidents)): ?>
-    <p>Aucun incident trouvé.</p>
-<?php else: ?>
-    <ul>
+<?php if (!empty($incidents)): ?>
+    <table>
+        <thead>
+        <tr>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Type</th>
+            <th>Lieu</th>
+            <th>Vilain</th>
+        </tr>
+        </thead>
+        <tbody>
         <?php foreach ($incidents as $incident): ?>
-            <li>
-                <strong><?= htmlspecialchars($incident['description']) ?></strong>
-                — <?= htmlspecialchars($incident['date']) ?>
-                — Priorité : <?= htmlspecialchars($incident['priority']) ?>
-                — Statut : <?= htmlspecialchars($incident['status']) ?>
-                — Ville : <?= htmlspecialchars($incident['city']) ?>
-                — Pays : <?= htmlspecialchars($incident['pays']) ?>
-                — Rue : <?= htmlspecialchars($incident['rue']) ?>
-                — N° : <?= htmlspecialchars($incident['numrue']) ?>
-                — Type : <?= htmlspecialchars($incident['type_name']) ?>
-                — Vilain : <?= htmlspecialchars($incident['villain_name'] ?? 'Aucun') ?>
-            </li>
+            <tr>
+                <td><?= htmlspecialchars($incident['description']) ?></td>
+                <td><?= htmlspecialchars($incident['date']) ?></td>
+                <td><?= htmlspecialchars($incident['status']) ?></td>
+                <td><?= htmlspecialchars($incident['type_name'] ?? 'N/A') ?></td>
+                <td>
+                    <?= htmlspecialchars(
+                            $incident['pays'] . ' - ' .
+                            $incident['city'] . ' - ' .
+                            $incident['rue'] . ' ' .
+                            $incident['numrue']
+                    ) ?>
+                </td>
+                <td><?= htmlspecialchars($incident['villain_name'] ?? 'N/A') ?></td>
+            </tr>
         <?php endforeach; ?>
-    </ul>
+        </tbody>
+    </table>
+<?php else: ?>
+    <p>Aucun incident signalé.</p>
 <?php endif; ?>
