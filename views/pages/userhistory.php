@@ -10,6 +10,7 @@
             <th>Type</th>
             <th>Lieu</th>
             <th>Vilain</th>
+            <th>Review</th> <!-- AJOUT -->
         </tr>
         </thead>
         <tbody>
@@ -28,6 +29,10 @@
                     ) ?>
                 </td>
                 <td><?= htmlspecialchars($incident['villain_name'] ?? 'N/A') ?></td>
+
+                <!-- ICI ON AFFICHE LA REVIEW -->
+                <td><?= htmlspecialchars($incident['review'] ?? '-') ?></td>
+
             </tr>
         <?php endforeach; ?>
         </tbody>
