@@ -320,24 +320,27 @@ class IncidentRepository
     public function getIncidentsByUserId(int $userId): array
     {
         $sql = "
-        SELECT
-            i.id,
-            i.description,
-            i.date,
-            i.priority,
-            i.status,
-            i.city,
-            i.pays,
-            i.rue,
-            i.numrue,
-            t.typecol AS type_name,
-            v.alias AS villain_name
-        FROM incidents i
-        LEFT JOIN `type` t ON i.type_idtype = t.idtype
-        LEFT JOIN `villain_profile` v ON i.villain_profile_id = v.id
-        WHERE i.users_id = ?
-        ORDER BY i.date DESC
-    ";
+SELECT
+    i.id,
+    i.description,
+    i.date,
+    i.priority,
+    i.status,
+    i.city,
+    i.pays,
+    i.rue,
+    i.numrue,
+    t.typecol AS type_name,
+    v.alias AS villain_name,
+    iv.review_idreview  
+FROM incidents i
+LEFT JOIN type t ON i.type_idtype = t.idtype
+LEFT JOIN villain_profile v ON i.villain_profile_id = v.id
+LEFT JOIN intervention iv ON iv.incidents_id = i.id   -- 🔥 RELATION MANQUANTE
+WHERE i.users_id = ?
+ORDER BY i.date DESC
+";
+
 
         $stmt = $this->conn->prepare($sql);
         if (!$stmt) return [];
