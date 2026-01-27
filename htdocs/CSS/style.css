@@ -37,3 +37,11 @@ footer{
     flex-shrink: 0;
 }
 
+table {
+    border-collapse: collapse;
+}
+
+th {
+    background-color: rgb(60, 60, 53);
+    color: #ebebf3;
+}

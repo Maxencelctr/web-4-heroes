@@ -5102,7 +5102,7 @@ class PHPMailer
     }
 
     /**
-     * Set the public and private key files and password for S/MIME signing.
+     * Set the htdocs and private key files and password for S/MIME signing.
      *
      * @param string $cert_filename
      * @param string $key_filename
@@ -5432,7 +5432,7 @@ class PHPMailer
     }
 
     /**
-     * Allows for public read access to 'to' property.
+     * Allows for htdocs read access to 'to' property.
      * Before the send() call, queued addresses (i.e. with IDN) are not yet included.
      *
      * @return array
@@ -5443,7 +5443,7 @@ class PHPMailer
     }
 
     /**
-     * Allows for public read access to 'cc' property.
+     * Allows for htdocs read access to 'cc' property.
      * Before the send() call, queued addresses (i.e. with IDN) are not yet included.
      *
      * @return array
@@ -5454,7 +5454,7 @@ class PHPMailer
     }
 
     /**
-     * Allows for public read access to 'bcc' property.
+     * Allows for htdocs read access to 'bcc' property.
      * Before the send() call, queued addresses (i.e. with IDN) are not yet included.
      *
      * @return array
@@ -5465,7 +5465,7 @@ class PHPMailer
     }
 
     /**
-     * Allows for public read access to 'ReplyTo' property.
+     * Allows for htdocs read access to 'ReplyTo' property.
      * Before the send() call, queued addresses (i.e. with IDN) are not yet included.
      *
      * @return array
@@ -5476,7 +5476,7 @@ class PHPMailer
     }
 
     /**
-     * Allows for public read access to 'all_recipients' property.
+     * Allows for htdocs read access to 'all_recipients' property.
      * Before the send() call, queued addresses (i.e. with IDN) are not yet included.
      *
      * @return array
