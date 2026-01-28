@@ -41,7 +41,7 @@ $filteredInterventions = array_filter($interventions, fn($iv) => ($iv['incident_
                 <td><?= htmlspecialchars($iv['date_open'] ?? '-') ?></td>
                 <td><?= htmlspecialchars($iv['date_close'] ?? '-') ?></td>
                 <td>
-                    <a href="/web-4-heros/review?id=<?= (int)$iv['intervention_id'] ?>">Review & Close</a>
+                    <a href="/review?id=<?= (int)$iv['intervention_id'] ?>">Review & Close</a>
                 </td>
 
             </tr>

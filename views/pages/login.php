@@ -21,7 +21,7 @@
 <div class="container" style="max-width: 520px;">
     <?= $form ?? '' ?>
     <div class="text-center mt-3">
-        <a href="/web-4-heros/inscription">Créer un compte</a>
-        <a href="/web-4-heros/forgot-password">Mot de passe oublié</a>
+        <a href="/inscription">Créer un compte</a>
+        <a href="/forgot-password">Mot de passe oublié</a>
     </div>
 </div>

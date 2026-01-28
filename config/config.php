@@ -12,7 +12,7 @@ return [
     'tmdb_api_key' => '4ce7a1278d9d47f9e0b13442ca6942cd',
     'tmdb_base_url' => 'https://api.themoviedb.org/3/',
 
-    'base_url' => '/web-4-heros/htdocs',
+    'base_url' => '/web-4-heros/public',
 
     'smtp_host'   => 'sandbox.smtp.mailtrap.io', // Serveur SMTP
     'smtp_port'   => 2525,                       // Port

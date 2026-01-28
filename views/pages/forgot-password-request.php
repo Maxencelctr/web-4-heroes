@@ -20,6 +20,6 @@
     <?= $form ?? '' ?>
 
     <div class="text-center mt-3">
-        <a href="/web-4-heros/login">Retour à la connexion</a>
+        <a href="/login">Retour à la connexion</a>
     </div>
 </div>

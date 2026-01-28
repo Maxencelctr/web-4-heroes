@@ -18,7 +18,7 @@
                 <?php
                     $initials = strtoupper(substr($hero['alias'], 0, 2));
                     $photoFile = !empty($hero['photo_path']) ? $hero['photo_path'] : 'defaults.jpg';
-                    $profileImg = '/web-4-heros/htdocs/uploads/profiles/' . $photoFile;
+                    $profileImg = '/public/uploads/profiles/' . $photoFile;
                     $displayName = $hero['alias'] ?? $hero['alias'];
                 ?>
                 <div class="card" data-name="<?= htmlspecialchars($displayName) ?>">
@@ -51,7 +51,7 @@
                 <?php
                     $initials = strtoupper(substr($villain['alias'], 0, 1) . substr($villain['alias'], 0, 1));
                     $photoFile = !empty($villain['photo_path']) ? $villain['photo_path'] : 'defaults.jpg';
-                    $profileImg = '/web-4-heros/htdocs/uploads/profiles/' . $photoFile;
+                    $profileImg = '/public/uploads/profiles/' . $photoFile;
                     
                     $displayName = $villain['alias'] ?? $villain['alias'];
                 ?>
