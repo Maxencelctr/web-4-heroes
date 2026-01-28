@@ -561,6 +561,8 @@ table, th, td {
     border: none;
     cursor: pointer;
     box-shadow: 0 5px 15px rgba(72, 209, 177, 0.3);
+}
+
 .interventions-table td {
     padding: 10px;
 }
@@ -590,3 +592,4 @@ table, th, td {
     margin-bottom: 10px;
     font-weight: 500;
 }
+
