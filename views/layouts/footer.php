@@ -1,4 +1,4 @@
-<footer class="bg-light pt-5">
+<footer class="custom-footer pt-5">
     <div class="container">
 
         <!-- Haut du footer : logo + colonnes -->

@@ -13,7 +13,7 @@
         <input type="text" class="search-input" placeholder="Rechercher un héros ou vilain..." id="searchInput" oninput="filterCards()">
     </div>
     <div id="heroesGrid" class="grid">
-        <?php if (!empty($heroes)): ?>9
+        <?php if (!empty($heroes)): ?>
             <?php foreach ($heroes as $hero): ?>
                 <?php
                     $initials = strtoupper(substr($hero['alias'], 0, 2));

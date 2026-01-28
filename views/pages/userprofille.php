@@ -1,42 +1,106 @@
 ﻿<?php
 /** @var \App\Core\User|null $user */
+/** @var int $totalUsers */
+/** @var int $totalVilles */
+/** @var int $interventionsReussies */
+/** @var float $noteMoyenne */
+/** @var array $interventions */
+/** @var array $divListStats */
 ?>
 
-<h1>Mon Profil</h1>
+<body>
+<section class="user-body">
 
-<?php if ($user): ?>
-    <p><strong>Nom :</strong> <?= htmlspecialchars($user->getLastname()) ?></p>
-    <p><strong>Email :</strong> <?= htmlspecialchars($user->getEmail()) ?></p>
-    <p><strong>Téléphone :</strong> <?= htmlspecialchars($user->getPhone()) ?></p>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="profile">
+            <img src="/assets/images/profile.jpg" alt="<?= htmlspecialchars($user ? $user->getLastname() : 'Utilisateur') ?>" width="100" height="100">
+            <h3><?= htmlspecialchars($user ? strtoupper($user->getLastname()) : 'JOHN JOHN') ?></h3>
+        </div>
 
-    <p><strong>Adresse :</strong>
-        <?= htmlspecialchars((string)$user->getNumrue()) ?>
-        <?= htmlspecialchars($user->getRue()) ?>,
-        <?= htmlspecialchars((string)$user->getCodepostal()) ?>
-        <?= htmlspecialchars($user->getVille()) ?>,
-        <?= htmlspecialchars($user->getPays()) ?>
-    </p>
+        <nav>
+            <ul>
+                <li><a href="/web-4-heros/userhistory">Historique incident</a></li>
+                <li><a href="/web-4-heros/incident">Déclarer Incident</a></li>
+                <li><a href="#">Incidents en cours</a></li>
+                <li><a href="/web-4-heros/myaccount">Mon compte</a></li>
+                <li><a href="/web-4-heros/encyclopedie">Encyclopédie</a></li>
+                <li><a href="">Déconnexion</a></li>
+            </ul>
+        </nav>
+    </aside>
 
-    <a href="/myaccount">changer info</a>
+    <main>
 
-    <a href="/userhistory">Historique insident</a>
+        <!-- Hero -->
+        <section class="user-hero">
+            <h1>Bonjour <?= htmlspecialchars($user ? $user->getLastname() : 'Maxence') ?></h1>
+            <p>Vous êtes protégé par Héros SOS ! La plateforme qui connecte citoyens et super-héros en cas de danger.</p>
+        </section>
 
-    <form action="/logout" method="POST">
-        <button type="submit" class="btn btn-danger">Déconnexion</button>
-    </form>
+        <!-- Stats -->
+        <section class="user-stats">
+            <h2>Interventions</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3><?= htmlspecialchars($interventionsReussies) ?></h3>
+                    <p>Interventions réussies</p>
+                </div>
+                <div class="stat-card">
+                    <h3><?= htmlspecialchars($totalVilles) ?></h3>
+                    <p>Villes couvertes</p>
+                </div>
+                <div class="stat-card">
+                    <h3><?= htmlspecialchars($totalUsers) ?></h3>
+                    <p>Citoyens protégés</p>
+                </div>
+                <div class="stat-card">
+                    <h3><?= htmlspecialchars($noteMoyenne) ?></h3>
+                    <p>Note moyenne des héros</p>
+                </div>
+            </div>
+        </section>
 
-    <?php
-    $id = $user->getId();
-    ?>
+        <!-- Interventions -->
+        <section class="user-interventions">
+            <div class="interventions-layout">
 
-    <?php if (in_array($id, [1, 2], true)): ?>
-        <a href="/heroesdashboard" class="btn btn-hero">Accès Hero</a>
-    <?php endif; ?>
+                <!-- Tableau incidents en cours -->
+                <div class="interventions-table">
+                    <h3>Incidents en cours</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TYPE</th>
+                                <th>LIEU</th>
+                                <th>SUPER-VILAIN</th>
+                                <th>SUPER-HÉROS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($interventions as $intervention): ?>
+                                <tr>
+                                    <td><?= htmlspecialchars($intervention['type'] ?? '—') ?></td>
+                                    <td><?= htmlspecialchars($intervention['lieu'] ?? '—') ?></td>
+                                    <td><?= htmlspecialchars($intervention['villain'] ?? '—') ?></td>
+                                    <td><?= htmlspecialchars($intervention['hero'] ?? '—') ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
 
-    <?php if ($id === 1): ?>
-        <a href="/Daschboard" class="btn btn-admin">Accès Admin</a>
-    <?php endif; ?>
+                <!-- Statistiques dynamiques à droite -->
+                <aside class="interventions-stats">
+                    <h3>DivList</h3>
+                    <ul>
+                         <li>Aucune statistique disponible pour le moment</li>
+                    </ul>
+                </aside>
 
-<?php else: ?>
-    <p>Utilisateur introuvable.</p>
-<?php endif; ?>
+            </div>
+        </section>
+
+    </main>
+</section>
+</body>
