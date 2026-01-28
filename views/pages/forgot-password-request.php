@@ -1,25 +1,40 @@
-<h1 class="text-center mb-4"><?= $title ?? 'Mot de passe oublié' ?></h1>
+<main class="hero-forgot-page">
+    <div class="hero-forgot-split">
 
-<?php if (!empty($error)): ?>
-    <div class="alert alert-danger text-center">
-        <?= htmlspecialchars($error) ?>
+        <div class="hero-forgot-form-side">
+            <div class="hero-forgot-box">
+
+                <h1 class="hero-forgot-title"><?= $title ?? 'Mot de passe oublié' ?></h1>
+
+                <div class="hero-forgot-alerts">
+                    <?php if (!empty($error)): ?>
+                        <div class="alert alert-danger text-center"><?= htmlspecialchars($error) ?></div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($message)): ?>
+                        <div class="alert alert-success text-center"><?= htmlspecialchars($message) ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="hero-forgot-content">
+                    <div class="hero-form-wrapper">
+                        <?= $form ?? '' ?>
+                    </div>
+
+                    <p class="hero-forgot-note">
+                        <span class="asterisk">*</span> Un email vous sera attribué afin de modifier votre mot de passe.
+                    </p>
+
+                    <div class="hero-forgot-footer">
+                        <a href="/login" class="back-link">Revenir à la connexion</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-forgot-visual-side">
+        </div>
+
     </div>
-<?php endif; ?>
-
-<?php if (!empty($message)): ?>
-    <div class="alert alert-success text-center">
-        <?= htmlspecialchars($message) ?>
-    </div>
-<?php endif; ?>
-
-<div class="container" style="max-width: 520px;">
-    <p class="text-muted text-center mb-4">
-        Saisissez votre adresse email. Nous vous enverrons un lien pour réinitialiser votre mot de passe.
-    </p>
-
-    <?= $form ?? '' ?>
-
-    <div class="text-center mt-3">
-        <a href="/login">Retour à la connexion</a>
-    </div>
-</div>
+</main>
