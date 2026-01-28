@@ -1,9 +1,18 @@
-<section class="p-5">
-<h1 class="text-center mb-4"><?= $title ?? 'Inscription' ?></h1>
+<main class="signup-hero-container">
+    <div class="signup-hero-content">
 
-<?php if (!empty($error)): ?>
-    <div class="alert alert-danger text-center"><?= htmlspecialchars($error) ?></div>
-<?php endif; ?>
+        <h1 class="signup-hero-title"><?= $title ?? 'Inscription' ?></h1>
 
-<?= $form ?>
-</section>
+        <?php if (!empty($error)): ?>
+            <div class="alert alert-danger signup-hero-alert">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <div class="signup-form-wrapper">
+            <?= $form ?>
+        </div>
+
+
+    </div>
+</main>
