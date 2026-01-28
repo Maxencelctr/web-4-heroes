@@ -9,7 +9,7 @@ $config = require __DIR__ . '/../../config/config.php';
     <title>Heroes SOS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!-- Utilisation de chemins absolus avec le préfixe du projet pour éviter les 404 -->
-    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/public/CSS/style.css">
 </head>
 <body>
 

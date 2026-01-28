@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-require __DIR__ . '/../vendor/autoload.php';
-$config = require __DIR__ . '/../config/config.php';
+require __DIR__ . '/vendor/Autoload.php';
+$config = require __DIR__ . '/config/config.php';
 
 use App\Core\Router;
 
@@ -28,6 +28,9 @@ use App\Controllers\HeroHistoryControllers;
 
 $router = new Router();
 
+
+// ====================== ROUTES ======================
+
 // Home
 $router->get('/', [HomeController::class, 'index']);
 
@@ -39,25 +42,22 @@ $router->post('/my-account', [MyAccountController::class, 'index']);
 $router->get('/Daschboard', [AdminDashboardControllers::class, 'index']);
 $router->get('/encyclopedie', [EncyclopedieController::class, 'index']);
 $router->get('/movies', [MovieController::class, 'index']);
-$router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']); //
-$router->get("/herointervention", [HerosInterventionControllers::class, 'index']);
+$router->get('/heroesdashboard', [HeroesDashboardControllers::class, 'index']);
+$router->get('/herointervention', [HerosInterventionControllers::class, 'index']);
 $router->get('/heroprofilincident', [HeroProfilIncidentControllers::class, 'index']);
 $router->get('/mon-espace', [UserProfilleControlleurs::class, 'svp']);
 $router->get('/userhistory', [UserHistoryControllers::class, 'svn']);
 $router->get('/herohistory', [HeroHistoryControllers::class, 'history']);
 
-
-// review and close
+// Review (corrigé : une seule route GET)
 $router->get('/review', [ReviewControllers::class, 'index']);
-$router->get('/review', [ReviewControllers::class, 'review']);
 $router->post('/review', [ReviewControllers::class, 'review']);
 
-
-//Incident Gestion
+// Incident Gestion
 $router->get('/gestionincident', [GestionIncidentController::class, 'index']);
 $router->get('/gestionincident/take', [GestionIncidentController::class, 'takeIncident']);
 
-// Incident GET + POST
+// Incident
 $router->get('/incident', [IncidentController::class, 'nonaffiche']);
 $router->post('/incident', [IncidentController::class, 'donne']);
 
@@ -68,26 +68,38 @@ $router->post('/incident-action/edit', [IncidentActionController::class, 'update
 // Delete incident
 $router->get('/incident-action/delete', [IncidentActionController::class, 'delete']);
 
-// Inscription GET + POST
+// Inscription
 $router->get('/inscription', [InscriptionController::class, 'show']);
 $router->post('/inscription', [InscriptionController::class, 'submit']);
 
-// Connexion GET + POST
+// Login / Logout
 $router->get('/login', [LoginController::class, 'show']);
 $router->post('/login', [LoginController::class, 'submit']);
 $router->post('/logout', [LoginController::class, 'logout']);
 
-// Formulaire de demande
+// Password reset
 $router->get('/forgot-password', [ForgotPasswordController::class, 'request']);
 $router->post('/forgot-password', [ForgotPasswordController::class, 'sendEmail']);
-
-// Formulaire de changement (depuis le mail)
 $router->get('/reset-password', [ForgotPasswordController::class, 'resetForm']);
 $router->post('/reset-password', [ForgotPasswordController::class, 'updatePassword']);
 
-
+// API
 $router->get('/api/movies', [MovieController::class, 'json']);
 
 
-// Dispatch
-$router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
+// ====================== DISPATCH FIX ======================
+
+// Nettoie l'URL
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+// Retire le dossier du projet automatiquement
+$scriptName = dirname($_SERVER['SCRIPT_NAME']);
+if ($scriptName !== '/') {
+    $uri = str_replace($scriptName, '', $uri);
+}
+
+// Évite URI vide
+$uri = $uri ?: '/';
+
+// Lance le router
+$router->dispatch($uri, $_SERVER['REQUEST_METHOD']);

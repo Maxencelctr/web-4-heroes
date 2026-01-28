@@ -29,9 +29,9 @@
                 — Utilisateur : <?= htmlspecialchars($incident['user_name']) ?>
                 — Vilain : <?= htmlspecialchars($incident['villain_name'] ?? 'Aucun') ?>
 
-                <a href="/web-4-heros/incident-action/edit?id=<?= $incident['id'] ?>">Modifier</a>
+                <a href="/incident-action/edit?id=<?= $incident['id'] ?>">Modifier</a>
 
-                <a href="/web-4-heros/incident-action/delete?id=<?= $incident['id'] ?>"
+                <a href="/incident-action/delete?id=<?= $incident['id'] ?>"
                    onclick="return confirm('Voulez-vous vraiment supprimer cet incident ?')">
                     Supprimer
                 </a>

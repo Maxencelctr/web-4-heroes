@@ -27,7 +27,7 @@ $villainOptions = array_column($villains, 'alias', 'id');
 $form = new Form();
 
 // --- Formulaire ---
-echo $form->debutForm('post', "/web-4-heros/incident-action/edit?id={$incident['id']}", ['class' => 'needs-validation'])
+echo $form->debutForm('post', "/incident-action/edit?id={$incident['id']}", ['class' => 'needs-validation'])
 
     // Description
     ->ajoutLabelFor('description', 'Description :')

@@ -17,11 +17,11 @@
         <?= htmlspecialchars($user->getPays()) ?>
     </p>
 
-    <a href="/web-4-heros/myaccount">changer info</a>
+    <a href="/myaccount">changer info</a>
 
-    <a href="/web-4-heros/userhistory">Historique insident</a>
+    <a href="/userhistory">Historique insident</a>
 
-    <form action="/web-4-heros/logout" method="POST">
+    <form action="/logout" method="POST">
         <button type="submit" class="btn btn-danger">Déconnexion</button>
     </form>
 
@@ -30,11 +30,11 @@
     ?>
 
     <?php if (in_array($id, [1, 2], true)): ?>
-        <a href="/web-4-heros/heroesdashboard" class="btn btn-hero">Accès Hero</a>
+        <a href="/heroesdashboard" class="btn btn-hero">Accès Hero</a>
     <?php endif; ?>
 
     <?php if ($id === 1): ?>
-        <a href="/web-4-heros/Daschboard" class="btn btn-admin">Accès Admin</a>
+        <a href="/Daschboard" class="btn btn-admin">Accès Admin</a>
     <?php endif; ?>
 
 <?php else: ?>
