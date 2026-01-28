@@ -14,7 +14,7 @@ $config = require __DIR__ . '/../../config/config.php';
 <body>
 
 <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light py-3">
+    <nav class="navbar navbar-expand-lg  py-3 custom-navbar ">
         <div class="container">
 
             <!-- Bouton burger (mobile) -->
