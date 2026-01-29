@@ -29,7 +29,7 @@
                         : 'defaults.jpg';
                 ?>
                 <img
-                    src="/uploads/profile/<?= htmlspecialchars($picture) ?>"
+                    src="/public/uploads/profile/<?= htmlspecialchars($picture) ?>"
                     alt="<?= htmlspecialchars($hero['alias']) ?>"
                 >
 
