@@ -1,52 +1,53 @@
 ﻿
 
 
-<section class="d-flex flex-column justify-content-center">
+<main class="history-hero-wrapper">
+    <div class="history-hero-overlay">
 
-    <div class="d-flex  justify-content-center">
-        <h1 class="p-5">Historique de vos incidents</h1>
+        <div class="history-hero-header">
+            <h1 class="history-hero-title">Historique de vos incidents</h1>
+        </div>
+
+        <div class="history-hero-table-container">
+            <?php if (!empty($incidents)): ?>
+                <table class="history-hero-table">
+                    <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Type</th>
+                        <th>Lieu</th>
+                        <th>Vilain</th>
+                        <th>Review</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($incidents as $incident): ?>
+                        <tr>
+                            <td data-label="Description"><?= htmlspecialchars($incident['description']) ?></td>
+                            <td data-label="Date"><?= htmlspecialchars($incident['date']) ?></td>
+                            <td data-label="Status">
+                                    <span class="status-badge status-<?= strtolower(htmlspecialchars($incident['status'])) ?>">
+                                        <?= htmlspecialchars($incident['status']) ?>
+                                    </span>
+                            </td>
+                            <td data-label="Type"><?= htmlspecialchars($incident['type_name'] ?? 'N/A') ?></td>
+                            <td data-label="Lieu">
+                                <?= htmlspecialchars($incident['pays'] . ' - ' . $incident['city']) ?>
+                            </td>
+                            <td data-label="Vilain"><?= htmlspecialchars($incident['villain_name'] ?? '-') ?></td>
+                            <td data-label="Review" class="review-cell"><?= htmlspecialchars($incident['review'] ?? '-') ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <div class="history-hero-empty">
+                    <p>Aucun incident signalé à ce jour, civil. La ville est calme.</p>
+                </div>
+            <?php endif; ?>
+        </div>
+
     </div>
-
-   <div class="d-flex  justify-content-center p-5">
-<?php if (!empty($incidents)): ?>
-    <table>
-        <thead>
-        <tr>
-            <th class="p-3">Description</th>
-            <th class="p-3">Date</th>
-            <th class="p-3">Status</th>
-            <th class="p-3">Type</th>
-            <th class="p-3">Lieu</th>
-            <th class="p-3">Vilain</th>
-            <th class="p-3">Review</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($incidents as $incident): ?>
-            <tr>
-                <td><?= htmlspecialchars($incident['description']) ?></td>
-                <td><?= htmlspecialchars($incident['date']) ?></td>
-                <td><?= htmlspecialchars($incident['status']) ?></td>
-                <td><?= htmlspecialchars($incident['type_name'] ?? 'N/A') ?></td>
-                <td>
-                    <?= htmlspecialchars(
-                            $incident['pays'] . ' - ' .
-                            $incident['city'] . ' - ' .
-                            $incident['rue'] . ' ' .
-                            $incident['numrue']
-                    ) ?>
-                </td>
-                <td><?= htmlspecialchars($incident['villain_name'] ?? 'N/A') ?></td>
-
-                <!-- ICI ON AFFICHE LA REVIEW -->
-                <td><?= htmlspecialchars($incident['review'] ?? '-') ?></td>
-
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
-<?php else: ?>
-    <p>Aucun incident signalé.</p>
-<?php endif; ?>
-   </div>
-</section>
+</main>

@@ -1,9 +1,17 @@
-﻿<div class="container mt-5">
-    <h1 class="mb-4"><?= htmlspecialchars($title) ?></h1>
+﻿<main class="incident-hero-wrapper">
+    <div class="incident-hero-content">
 
-    <?php if (!empty($error)): ?>
-        <p class="text-danger"><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
+        <h1 class="incident-hero-title"><?= htmlspecialchars($title) ?></h1>
 
-    <?= $form ?>  <!-- ici ton objet Form génère <form>...</form> -->
-</div>
+        <?php if (!empty($error)): ?>
+            <div class="incident-hero-alerts">
+                <p class="alert alert-danger text-center"><?= htmlspecialchars($error) ?></p>
+            </div>
+        <?php endif; ?>
+
+        <div class="incident-form-container">
+            <?= $form ?>
+        </div>
+
+    </div>
+</main>

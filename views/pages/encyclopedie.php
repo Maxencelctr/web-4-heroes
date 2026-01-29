@@ -1,82 +1,39 @@
-<div class="hero-banner">
-    <h2>Répertoire des Héros et Vilains</h2>
-    <p>Vous êtes protégé par Heroes SOS. La plateforme qui connecte citoyens et super-héros en cas de danger.</p>
-</div>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('heroes')">SUPER HÉROS</button>
-        <button class="tab-btn villain" onclick="showTab('villains')">SUPER VILAINS</button>
+<main class="directory-main-wrapper">
+    <div class="directory-hero-banner">
+        <h2 class="directory-main-title">Répertoire des Héros et Vilains</h2>
+        <p class="directory-main-subtitle">Vous êtes protégé par Heroes SOS. La plateforme qui connecte citoyens et super-héros en cas de danger.</p>
     </div>
 
-    <div class="search-bar">
-        <input type="text" class="search-input" placeholder="Rechercher un héros ou vilain..." id="searchInput" oninput="filterCards()">
-    </div>
-    <div id="heroesGrid" class="grid">
-        <?php if (!empty($heroes)): ?>
-            <?php foreach ($heroes as $hero): ?>
-                <?php
-                    $initials = strtoupper(substr($hero['alias'], 0, 2));
-                    $photoFile = !empty($hero['photo_path']) ? $hero['photo_path'] : 'defaults.jpg';
-                    $profileImg = '/public/uploads/profiles/' . $photoFile;
-                    $displayName = $hero['alias'] ?? $hero['alias'];
-                ?>
-                <div class="card" data-name="<?= htmlspecialchars($displayName) ?>">
-                    <div class="card-header">
-                        <img src="<?= htmlspecialchars($profileImg) ?>" alt="<?= htmlspecialchars($displayName) ?>" class="avatar">
-                        <div class="card-title">
-                            <h3><?= htmlspecialchars($hero['alias']) ?></h3>
-                            <p><?= htmlspecialchars($displayName) ?></p>
-                        </div>
-                    </div>
-                    <div class="card-info">
-                        <div class="info-row">
-                            <span class="info-label">Secteur :</span>
-                            <span class="info-value"><?= htmlspecialchars($hero['sector'] ?? 'N/A') ?></span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Spécialité :</span>
-                            <span class="info-value"><?= htmlspecialchars($hero['specialty'] ?? 'N/A') ?></span>
-                        </div>
+    <div class="directory-container">
+        <div class="directory-tabs-wrapper">
+            <button class="directory-tab-btn directory-btn-hero active" onclick="showTab('heroes')">Super héros</button>
+            <button class="directory-tab-btn directory-btn-villain" onclick="showTab('villains')">Super vilain</button>
+        </div>
+
+        <div class="directory-search-wrapper">
+            <input type="text" class="directory-search-field" placeholder="Rechercher un héros ou vilain..." id="searchInput" oninput="filterCards()">
+        </div>
+
+        <div id="heroesGrid" class="directory-grid">
+            <div class="directory-card directory-card-hero">
+                <div class="directory-card-header">
+                    <img src="..." class="directory-avatar" alt="Avatar">
+                    <div class="directory-card-title-group">
+                        <h3 class="directory-alias">Super héros 1</h3>
                     </div>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p class="no-data">Aucun héros disponible pour le moment.</p>
-        <?php endif; ?>
-    </div>
-    <div id="villainsGrid" class="grid hidden">
-        <?php if (!empty($villains)): ?>
-            <?php foreach ($villains as $villain): ?>
-                <?php
-                    $initials = strtoupper(substr($villain['alias'], 0, 1) . substr($villain['alias'], 0, 1));
-                    $photoFile = !empty($villain['photo_path']) ? $villain['photo_path'] : 'defaults.jpg';
-                    $profileImg = '/public/uploads/profiles/' . $photoFile;
-                    
-                    $displayName = $villain['alias'] ?? $villain['alias'];
-                ?>
-                <div class="card villain" data-name="<?= htmlspecialchars($displayName) ?>">
-                    <div class="card-header">
-                        <img src="<?= htmlspecialchars($profileImg) ?>" alt="<?= htmlspecialchars($displayName) ?>" class="avatar">
-                        <div class="card-title">
-                            <h3><?= htmlspecialchars($villain['alias']) ?></h3>
-                            <p><?= htmlspecialchars($displayName) ?></p>
-                        </div>
+                <div class="directory-card-info">
+                    <div class="directory-info-row">
+                        <span class="directory-info-label">Ville</span>
                     </div>
-                    <div class="card-info">
-                        <div class="info-row">
-                            <span class="info-label">Secteur :</span>
-                            <span class="info-value"><?= htmlspecialchars($villain['sector'] ?? 'N/A') ?></span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Spécialité :</span>
-                            <span class="info-value"><?= htmlspecialchars($villain['specialty'] ?? 'N/A') ?></span>
-                        </div>
+                    <div class="directory-info-row">
+                        <span class="directory-info-label">Interventions</span>
+                    </div>
+                    <div class="directory-info-row">
+                        <span class="directory-info-label">Spécialité</span>
                     </div>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p class="no-data">Aucun vilain disponible pour le moment.</p>
-        <?php endif; ?>
+            </div>
+        </div>
     </div>
-</div>
+</main>
