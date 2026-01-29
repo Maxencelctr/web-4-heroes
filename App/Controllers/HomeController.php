@@ -1,19 +1,11 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\View;
-use App\Repository\HeroProfileRepository;
-
 class HomeController
 {
-    public function index(): string
+    public function index(): void
     {
-        $heroRepository = new HeroProfileRepository();
-        $heroes = $heroRepository->getAllHeroes();
-
-        return View::render('pages/home', [
-            'title'  => 'Accueil',
-            'heroes' => $heroes
-        ]);
+        header('Location: /web-4-heros/login');
+        exit;
     }
 }
