@@ -12,23 +12,48 @@
 <section class="user-body">
 
     <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="profile">
-            <img src="/assets/images/profile.jpg" alt="<?= htmlspecialchars($user ? $user->getLastname() : 'Utilisateur') ?>" width="100" height="100">
-            <h3><?= htmlspecialchars($user ? strtoupper($user->getLastname()) : 'JOHN JOHN') ?></h3>
-        </div>
+<aside class="sidebar">
+    <div class="profile">
+        <img src="/assets/images/profile.jpg"
+             alt="<?= htmlspecialchars($user?->getLastname() ?? 'Utilisateur') ?>"
+             width="100" height="100">
 
-        <nav>
-            <ul>
-                <li><a href="/web-4-heros/userhistory">Historique incident</a></li>
-                <li><a href="/web-4-heros/incident">Déclarer Incident</a></li>
-                <li><a href="#">Incidents en cours</a></li>
-                <li><a href="/web-4-heros/myaccount">Mon compte</a></li>
-                <li><a href="/web-4-heros/encyclopedie">Encyclopédie</a></li>
-                <li><a href="">Déconnexion</a></li>
-            </ul>
-        </nav>
-    </aside>
+        <h3><?= htmlspecialchars(strtoupper($user?->getLastname() ?? 'JOHN JOHN')) ?></h3>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/web-4-heros/incident">Déclarer Incident</a></li>
+            <li><a href="/web-4-heros/incidents">Incidents en cours</a></li>
+            <li><a href="/web-4-heros/myaccount">Mon compte</a></li>
+            <li><a href="/web-4-heros/encyclopedie">Encyclopédie</a></li>
+
+            <!-- Boutons TOUJOURS visibles -->
+            <li>
+                <a href="/web-4-heros/heroesdashboard" class="btn btn-hero">
+                    Dashboard Héros
+                </a>
+            </li>
+
+            <li>
+                <a href="/Daschboard" class="btn btn-admin">
+                    Dashboard Admin
+                </a>
+            </li>
+
+            <!-- Déconnexion -->
+            <li>
+                <form action="/web-4-heros/logout" method="POST">
+                    <button type="submit" class="btn btn-danger">
+                        Déconnexion
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</aside>
+
+
 
     <main>
 
