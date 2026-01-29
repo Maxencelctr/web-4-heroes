@@ -14,7 +14,7 @@ $config = require __DIR__ . '/../../config/config.php';
 <body>
 
 <header>
-    <nav class="navbar navbar-expand-lg  py-3 custom-navbar ">
+    <nav class="navbar navbar-expand-lg custom-navbar ">
         <div class="container">
 
             <!-- Bouton burger (mobile) -->
@@ -28,36 +28,36 @@ $config = require __DIR__ . '/../../config/config.php';
                 <!-- Menu gauche -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-center text-lg-start">
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/">Accueil</a>
+                        <a class="nav-link" href="/login">Accueil</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Recherche</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/incident">Déclarer Incident</a>
+                        <a class="nav-link" href="/incident">Déclarer Incident</a>
                     </li>
                 </ul>
 
                 <!-- Logo centré sur PC -->
-                <a class="navbar-brand mx-auto d-none d-lg-block" href="/web-4-heros/">
+                <a class="navbar-brand mx-auto d-none d-lg-block" href="/login">
                     <img src="../public/img/logo.png" alt="Heroes SOS" height="60">
                 </a>
 
                 <!-- Menu droite -->
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center text-lg-end">
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/encyclopedie">Comment ça marche ?</a>
+                        <a class="nav-link" href="/encyclopedie">Comment ça marche ?</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/web-4-heros/mon-espace">Mon espace</a>
+                        <a class="nav-link" href="/mon-espace">Mon espace</a>
                     </li>
                 </ul>
 
             </div>
 
             <!-- Logo visible uniquement sur mobile -->
-            <a class="navbar-brand d-lg-none mx-auto" href="/web-4-heros/">
-                <img src="/web-4-heros/public/img/logo.png" alt="Heroes SOS" height="50">
+            <a class="navbar-brand d-lg-none mx-auto" href="/login">
+                <img src="/public/img/logo.png" alt="Heroes SOS" height="50">
             </a>
 
         </div>
