@@ -80,8 +80,14 @@
     </section>
     <aside class="sidebar">
         <div class="profile">
-            <img src="profile.jpg" alt="John John">
-            <h3>JOHN JOHN</h3>
+            <?php
+                $profileImg = !empty($user?->getPictureuser())
+                    ? $user->getPictureuser()
+                    : 'defaults.jpg';
+            ?>
+            <img src="/public/uploads/profile/<?= htmlspecialchars($profileImg) ?>" 
+                 alt="<?= htmlspecialchars($user?->getLastname() ?? 'Profil') ?>">
+            <h3><?= htmlspecialchars(strtoupper($user?->getLastname() ?? 'UTILISATEUR')) ?></h3>
         </div>
 
         <nav class="sidebar-nav">

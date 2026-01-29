@@ -14,7 +14,12 @@
     <!-- Sidebar -->
 <aside class="sidebar">
     <div class="profile">
-        <img src="/assets/images/profile.jpg"
+        <?php
+            $profileImg = !empty($user?->getPictureuser())
+                ? $user->getPictureuser()
+                : 'defaults.jpg';
+        ?>
+        <img src="/public/uploads/profile/<?= htmlspecialchars($profileImg) ?>"
              alt="<?= htmlspecialchars($user?->getLastname() ?? 'Utilisateur') ?>"
              width="100" height="100">
 
