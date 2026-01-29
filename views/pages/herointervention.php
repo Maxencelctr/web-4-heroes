@@ -1,38 +1,45 @@
-﻿<h1><?= htmlspecialchars($title) ?></h1>
+﻿<div class="container py-5">
+    <h1 class="text-center mb-4"><?= htmlspecialchars($title) ?></h1>
 
-<form method="GET">
-    <label for="priority">Filtrer par priorité :</label>
-    <select name="priority" id="priority">
-        <option value="">-- Toutes --</option>
-        <option value="Low"  <?= ($priorityFilter === 'Low')  ? 'selected' : '' ?>>Low</option>
-        <option value="Mid"  <?= ($priorityFilter === 'Mid')  ? 'selected' : '' ?>>Mid</option>
-        <option value="High" <?= ($priorityFilter === 'High') ? 'selected' : '' ?>>High</option>
-    </select>
+    <!-- Formulaire de filtre -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <form method="GET" class="d-flex gap-2">
+                <select name="priority" id="priority" class="form-select">
+                    <option value="">-- Toutes --</option>
+                    <option value="Low"  <?= ($priorityFilter === 'Low')  ? 'selected' : '' ?>>Low</option>
+                    <option value="Mid"  <?= ($priorityFilter === 'Mid')  ? 'selected' : '' ?>>Mid</option>
+                    <option value="High" <?= ($priorityFilter === 'High') ? 'selected' : '' ?>>High</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </form>
+        </div>
+    </div>
 
-    <button type="submit">Filtrer</button>
-</form>
-
-<?php if (empty($incidents)): ?>
-    <p>Aucun incident trouvé.</p>
-<?php else: ?>
-    <ul>
-        <?php foreach ($incidents as $incident): ?>
-            <li>
-                <strong><?= htmlspecialchars($incident['description']) ?></strong><br>
-                <?= htmlspecialchars($incident['date']) ?><br>
-                Priorité : <?= htmlspecialchars($incident['priority']) ?><br>
-                Statut : <?= htmlspecialchars($incident['status']) ?><br>
-                <?= htmlspecialchars($incident['pays']) ?>,
-                <?= htmlspecialchars($incident['city']) ?>,
-                <?= htmlspecialchars($incident['rue']) ?> <?= htmlspecialchars($incident['numrue']) ?><br>
-                Type : <?= htmlspecialchars($incident['type_name']) ?><br>
-                Utilisateur : <?= htmlspecialchars($incident['user_name']) ?><br>
-                Vilain : <?= htmlspecialchars($incident['villain_name'] ?? 'Aucun') ?><br>
-
-                <a href="/gestionincident/take?id=<?= $incident['id'] ?>">Prendre l'incident</a>
-
-            </li>
-            <hr>
-        <?php endforeach; ?>
-    </ul>
-<?php endif; ?>
+    <!-- Liste des incidents -->
+    <?php if (empty($incidents)): ?>
+        <p class="text-center fs-5">Aucun incident trouvé.</p>
+    <?php else: ?>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <?php foreach ($incidents as $incident): ?>
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><?= htmlspecialchars($incident['description']) ?></h5>
+                            <p class="card-text mb-1"><strong>Date :</strong> <?= htmlspecialchars($incident['date']) ?></p>
+                            <p class="card-text mb-1"><strong>Priorité :</strong> <?= htmlspecialchars($incident['priority']) ?></p>
+                            <p class="card-text mb-1"><strong>Statut :</strong> <?= htmlspecialchars($incident['status']) ?></p>
+                            <p class="card-text mb-1"><strong>Adresse :</strong> <?= htmlspecialchars($incident['rue']) ?> <?= htmlspecialchars($incident['numrue']) ?>, <?= htmlspecialchars($incident['city']) ?>, <?= htmlspecialchars($incident['pays']) ?></p>
+                            <p class="card-text mb-1"><strong>Type :</strong> <?= htmlspecialchars($incident['type_name']) ?></p>
+                            <p class="card-text mb-1"><strong>Utilisateur :</strong> <?= htmlspecialchars($incident['user_name']) ?></p>
+                            <p class="card-text"><strong>Vilain :</strong> <?= htmlspecialchars($incident['villain_name'] ?? 'Aucun') ?></p>
+                        </div>
+                        <div class="card-footer text-center bg-white border-0">
+                            <a href="/gestionincident/take?id=<?= $incident['id'] ?>" class="btn btn-success w-100">Prendre l'incident</a>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>
